@@ -1,0 +1,19 @@
+{
+  "updated_at": "20/12/2026 • Brasília",
+  "matches": [
+    { "league": "Serie A Italiana", "flag": "🇮🇹", "time": "08:30", "home": "Fiorentina", "away": "Bologna", "channels": ["SportyNet (TV)", "SportyNet (YouTube)", "Disney+ Premium"] },
+    { "league": "LaLiga", "flag": "🇪🇸", "time": "10:00", "home": "Rayo Vallecano", "away": "Málaga", "channels": ["CazéTV"] },
+    { "league": "Eredivisie", "flag": "🇳🇱", "time": "10:30", "home": "Feyenoord", "away": "Twente", "channels": ["Disney+ Premium"] },
+    { "league": "Premier League", "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "time": "11:00", "home": "Brighton", "away": "Ipswich Town", "channels": ["ESPN", "Disney+ Premium"] },
+    { "league": "Premier League", "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "time": "11:00", "home": "Nottingham Forest", "away": "Everton", "channels": ["ESPN 4", "Disney+ Premium"] },
+    { "league": "Premier League", "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "time": "11:00", "home": "Sunderland", "away": "Crystal Palace", "channels": ["ESPN Brasil (YouTube)", "Disney+ Premium"] },
+    { "league": "Bundesliga", "flag": "🇩🇪", "time": "11:30", "home": "Freiburg", "away": "Stuttgart", "channels": ["SportyNet (TV)", "SportyNet (YouTube)", "OneFootball"] },
+    { "league": "LaLiga", "flag": "🇪🇸", "time": "12:15", "home": "Celta de Vigo", "away": "Atlético de Madrid", "channels": ["CazéTV"] },
+    { "league": "Eredivisie", "flag": "🇳🇱", "time": "12:45", "home": "Go Ahead Eagles", "away": "Ajax", "channels": ["ESPN 3", "Disney+ Premium"] },
+    { "league": "Premier League", "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "time": "13:30", "home": "Arsenal", "away": "Manchester United", "note": "Clássico", "channels": ["ESPN", "Disney+ Premium"] },
+    { "league": "Serie A Italiana", "flag": "🇮🇹", "time": "14:00", "home": "Genoa", "away": "Udinese", "channels": ["ESPN Brasil (YouTube)", "Disney+ Premium"] },
+    { "league": "Paulistão Feminino", "flag": "🇧🇷", "time": "15:30", "home": "Ferroviária (F)", "away": "Palmeiras (F)", "note": "Final • Volta", "channels": ["Globo (SP)", "SporTV", "CazéTV", "HBO Max"] },
+    { "league": "Serie A Italiana", "flag": "🇮🇹", "time": "16:45", "home": "Atalanta", "away": "Napoli", "channels": ["SportyNet (TV)", "Disney+ Premium"] },
+    { "league": "LaLiga", "flag": "🇪🇸", "time": "17:00", "home": "Deportivo La Coruña", "away": "Real Madrid", "channels": ["CazéTV"] }
+  ]
+}
