@@ -331,7 +331,7 @@
       const kickoff = parseKickoff(m);
       if (!kickoff) return "Aguardando data/hora";
       const diffMs = kickoff - new Date();
-      if (diffMs <= 0 && diffMs >= -115 * 60000) return "🔴 Em andamento";
+      if (diffMs <= 0 && diffMs >= -115 * 60000) return m.live_minute ? `🔴 ${m.live_minute}` : "🔴 Em andamento";
       if (diffMs < -115 * 60000) return "Jogo encerrado";
       const totalSec = Math.floor(diffMs / 1000);
       const days = Math.floor(totalSec / 86400);
@@ -346,7 +346,9 @@
       const kickoff = parseKickoff(m);
       if (!kickoff) return { key: "tbd", label: "A definir", cls: "st-tbd" };
       const diffMin = (new Date() - kickoff) / 60000;
-      if (diffMin >= 0 && diffMin <= 115) return { key: "live", label: "Ao vivo", cls: "st-live" };
+      if (diffMin >= 0 && diffMin <= 115) {
+        return { key: "live", label: m.live_minute ? `Ao vivo • ${m.live_minute}` : "Ao vivo", cls: "st-live" };
+      }
       if (diffMin > 115) return { key: "done", label: "Encerrado", cls: "st-done" };
       return { key: "up", label: "Em breve", cls: "st-up" };
     };
@@ -359,7 +361,7 @@
     const matchCard = (m, isPinned = false) => {
       const st = getStatus(m);
       const centerTop = m.score ? m.score : (m.time || "--:--");
-      const centerSub = m.score ? (m.time || "Placar") : (m.date || "Hoje");
+      const centerSub = m.score ? (m.live_minute || m.time || "Placar") : (m.date || "Hoje");
       return `
         <article class="match ${leagueClass(m.league)} ${st.key === "done" && !isPinned ? "done" : ""}">
           <div class="match-meta-row">
@@ -454,7 +456,7 @@
       if (pill && pinnedList[0]) pill.textContent = getCountdownText(pinnedList[0]);
     }, 1000);
 
-    (async () => {
+    async function loadMatches() {
       try {
         const res = await fetch("./jogos.json?t=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
@@ -468,7 +470,12 @@
       } catch {}
       document.getElementById("dateBadge").textContent = DATA.updated_at;
       render();
-    })();
+    }
+
+    loadMatches();
+    setInterval(() => {
+      if (!document.hidden) loadMatches();
+    }, 60000);
   </script>
 </body>
 </html>
