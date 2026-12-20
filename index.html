@@ -460,4 +460,15 @@
         if (res.ok) {
           const data = await res.json();
           DATA = {
-            updated_at: data.updated_at || FALLBACK_
+            updated_at: data.updated_at || FALLBACK_DATA.updated_at,
+            pinned_matches: Array.isArray(data.pinned_matches) ? data.pinned_matches : FALLBACK_DATA.pinned_matches,
+            matches: Array.isArray(data.matches) && data.matches.length ? data.matches : FALLBACK_DATA.matches
+          };
+        }
+      } catch {}
+      document.getElementById("dateBadge").textContent = DATA.updated_at;
+      render();
+    })();
+  </script>
+</body>
+</html>
