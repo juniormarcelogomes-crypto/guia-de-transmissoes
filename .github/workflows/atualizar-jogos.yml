@@ -1,0 +1,35 @@
+name: Atualizar Jogos
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar carimbo
+        run: |
+          python3 - <<'EOF'
+          import json
+          from datetime import datetime, timezone, timedelta
+          brt = timezone(timedelta(hours=-3))
+          now = datetime.now(brt).strftime("%d/%m/%Y %H:%M • Brasília")
+          with open("jogos.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          data["updated_at"] = now
+          with open("jogos.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+          EOF
+      - name: Commit se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add jogos.json
+          git diff --cached --quiet || (git commit -m "chore: atualiza jogos.json" && git push)
