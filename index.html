@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#090d16" />
-  <title>Guia de Jogos • Principais Ligas</title>
+  <title>Guia de Jogos • Flamengo & Principais Ligas</title>
   <style>
     :root {
       --bg: #090d16;
@@ -14,15 +14,16 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #22c55e;
-      --live: #ef4444;
+      --fla: #dc2626;
+      --fla-dark: #450a0a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
 
     body {
       background:
-        radial-gradient(circle at top right, rgba(34, 197, 94, 0.08), transparent 36%),
-        radial-gradient(circle at top left, rgba(2, 132, 199, 0.08), transparent 36%),
+        radial-gradient(circle at top right, rgba(220, 38, 38, 0.14), transparent 38%),
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 36%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -30,273 +31,86 @@
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(9, 13, 22, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px 12px;
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 13, 22, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 14px 16px 12px;
     }
-
     .header-wrap { max-width: 760px; margin: 0 auto; }
+    .brand { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .badge { font-size: 0.74rem; font-weight: 600; color: #cbd5e1; background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
-    .brand {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--surface); padding: 4px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .tab-btn { border: 0; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--accent); color: #052e16; }
 
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
-    .tab-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 4px;
-      border-radius: 9px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #052e16;
-      box-shadow: 0 2px 10px rgba(34, 197, 94, 0.25);
-    }
-
-    .search-box {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-
+    .search-box { width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; outline: none; }
     .search-box:focus { border-color: var(--accent); }
 
     .chips-wrap { max-width: 760px; margin: 0 auto; }
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 12px 16px 2px;
-      scrollbar-width: none;
-    }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 2px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-
-    .chip {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.15s ease;
-    }
-
-    .chip img { width: 16px; height: 16px; object-fit: contain; border-radius: 3px; }
+    .chip { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .chip img { width: 16px; height: 16px; object-fit: contain; }
     .chip.active { color: var(--text); border-color: var(--accent); background: #162238; }
 
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    main { max-width: 760px; margin: 0 auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 18px; }
 
-    .league-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 2px 10px;
+    /* Card fixado do Flamengo */
+    .pinned-card {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.45), rgba(17, 24, 39, 0.96) 58%);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
+    .pinned-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pinned-label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #fca5a5; display: inline-flex; align-items: center; gap: 6px; }
+    .pinned-sub { font-size: 0.74rem; color: #cbd5e1; }
 
-    .league-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #fff;
-      padding: 3px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-      flex-shrink: 0;
-    }
-
+    .league-header { display: flex; align-items: center; gap: 10px; padding: 4px 2px 10px; }
+    .league-badge { width: 28px; height: 28px; border-radius: 8px; background: #fff; padding: 3px; display: grid; place-items: center; flex-shrink: 0; }
     .league-badge img { width: 100%; height: 100%; object-fit: contain; }
-    .league-title { font-size: 0.92rem; font-weight: 800; letter-spacing: 0.02em; color: #e2e8f0; }
+    .league-title { font-size: 0.92rem; font-weight: 800; color: #e2e8f0; }
 
     .match {
       background: linear-gradient(180deg, rgba(23, 32, 51, 0.92), rgba(17, 24, 39, 0.96));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px;
     }
-
-    .match:hover { transform: translateY(-1px); border-color: #334563; }
     .match.done { opacity: 0.58; }
+    .match-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.74rem; color: var(--muted); gap: 8px; }
 
-    .match-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    .status {
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
+    .status { font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; white-space: nowrap; }
     .st-live { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
     .st-up { background: rgba(34, 197, 94, 0.14); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.28); }
     .st-done { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.22); }
+    .st-tbd { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
 
-    .scoreboard {
-      display: grid;
-      grid-template-columns: 1fr 78px 1fr;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .team {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .scoreboard { display: grid; grid-template-columns: 1fr 86px 1fr; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .team { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .team.home { justify-content: flex-end; text-align: right; }
     .team.away { justify-content: flex-start; text-align: left; }
+    .team-name { font-size: 0.94rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
 
-    .team-name {
-      font-size: 0.94rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-
-    .crest {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      display: grid;
-      place-items: center;
-      padding: 4px;
-      flex-shrink: 0;
-    }
-
+    .crest { width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); display: grid; place-items: center; padding: 4px; flex-shrink: 0; }
     .crest img { width: 100%; height: 100%; object-fit: contain; }
-    .crest-fallback { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; letter-spacing: 0.02em; }
+    .crest-fallback { font-size: 0.72rem; font-weight: 800; color: #e2e8f0; }
 
-    .center-time {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(9, 13, 22, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 6px;
-    }
-    .time { font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
-    .vs { font-size: 0.65rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-top: 1px; }
+    .center-time { display: flex; flex-direction: column; align-items: center; background: rgba(9, 13, 22, 0.78); border: 1px solid var(--border); border-radius: 10px; padding: 6px; }
+    .time { font-size: 0.98rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .date-sub { font-size: 0.65rem; color: var(--muted); margin-top: 1px; }
 
-    .channels {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(35, 48, 71, 0.85);
-    }
-
-    .ch {
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 7px;
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .channels { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid rgba(35, 48, 71, 0.85); }
+    .ch { font-size: 0.73rem; font-weight: 700; padding: 4px 9px; border-radius: 7px; border: 1px solid transparent; }
     .ch-espn { background: rgba(225, 29, 72, 0.18); color: #fda4af; border-color: rgba(225, 29, 72, 0.38); }
     .ch-disney { background: rgba(2, 132, 199, 0.18); color: #7dd3fc; border-color: rgba(2, 132, 199, 0.38); }
     .ch-sportv { background: rgba(22, 163, 74, 0.18); color: #86efac; border-color: rgba(22, 163, 74, 0.38); }
     .ch-yt { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.38); }
+    .ch-premiere { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.38); }
+    .ch-tbd { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.28); }
     .ch-other { background: rgba(100, 116, 139, 0.2); color: #cbd5e1; border-color: rgba(100, 116, 139, 0.38); }
 
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 40px 16px;
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-    }
-
-    @media (max-width: 480px) {
-      .scoreboard { grid-template-columns: 1fr 68px 1fr; gap: 6px; }
-      .team { gap: 7px; }
-      .team-name { font-size: 0.84rem; }
-      .crest { width: 32px; height: 32px; }
-    }
+    .empty { text-align: center; color: var(--muted); padding: 36px 16px; border: 1px dashed var(--border); border-radius: 14px; }
   </style>
 </head>
 <body>
@@ -311,38 +125,54 @@
         <button class="tab-btn" data-tab="canais">Por Canal</button>
         <button class="tab-btn" data-tab="ao-vivo">Agora / Próximos</button>
       </div>
-      <input id="search" class="search-box" type="text" placeholder="Buscar time, liga ou canal (ex.: ESPN 4, Real Madrid)..." />
+      <input id="search" class="search-box" type="text" placeholder="Buscar time, liga ou canal (ex.: ESPN 4, Flamengo)..." />
     </div>
   </header>
 
-  <div class="chips-wrap">
-    <div class="chips" id="chips"></div>
-  </div>
-  <main id="app"></main>
+  <div class="chips-wrap"><div class="chips" id="chips"></div></div>
+
+  <main>
+    <section id="pinnedSection"></section>
+    <section id="app"></section>
+  </main>
 
   <script>
+    const PINNED_TEAM = "Flamengo";
+
     const FALLBACK_DATA = {
       updated_at: "20/12/2026 • Brasília",
+      pinned_matches: [
+        {
+          league: "Campeonato Brasileiro",
+          flag: "🇧🇷",
+          date: "Próximo jogo",
+          time: "--:--",
+          home: "Flamengo",
+          away: "A definir",
+          note: "Canal vinculado assim que confirmado",
+          channels: []
+        }
+      ],
       matches: [
-        { league: "Serie A Italiana", flag: "🇮🇹", time: "08:30", home: "Fiorentina", away: "Bologna", channels: ["SportyNet (TV)", "SportyNet (YouTube)", "Disney+ Premium"] },
-        { league: "LaLiga", flag: "🇪🇸", time: "10:00", home: "Rayo Vallecano", away: "Málaga", channels: ["CazéTV"] },
-        { league: "Eredivisie", flag: "🇳🇱", time: "10:30", home: "Feyenoord", away: "Twente", channels: ["Disney+ Premium"] },
-        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", time: "11:00", home: "Brighton", away: "Ipswich Town", channels: ["ESPN", "Disney+ Premium"] },
-        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", time: "11:00", home: "Nottingham Forest", away: "Everton", channels: ["ESPN 4", "Disney+ Premium"] },
-        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", time: "11:00", home: "Sunderland", away: "Crystal Palace", channels: ["ESPN Brasil (YouTube)", "Disney+ Premium"] },
-        { league: "Bundesliga", flag: "🇩🇪", time: "11:30", home: "Freiburg", away: "Stuttgart", channels: ["SportyNet (TV)", "SportyNet (YouTube)", "OneFootball"] },
-        { league: "LaLiga", flag: "🇪🇸", time: "12:15", home: "Celta de Vigo", away: "Atlético de Madrid", channels: ["CazéTV"] },
-        { league: "Eredivisie", flag: "🇳🇱", time: "12:45", home: "Go Ahead Eagles", away: "Ajax", channels: ["ESPN 3", "Disney+ Premium"] },
-        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", time: "13:30", home: "Arsenal", away: "Manchester United", note: "Clássico", channels: ["ESPN", "Disney+ Premium"] },
-        { league: "Serie A Italiana", flag: "🇮🇹", time: "14:00", home: "Genoa", away: "Udinese", channels: ["ESPN Brasil (YouTube)", "Disney+ Premium"] },
-        { league: "Paulistão Feminino", flag: "🇧🇷", time: "15:30", home: "Ferroviária (F)", away: "Palmeiras (F)", note: "Final • Volta", channels: ["Globo (SP)", "SporTV", "CazéTV", "HBO Max"] },
-        { league: "Serie A Italiana", flag: "🇮🇹", time: "16:45", home: "Atalanta", away: "Napoli", channels: ["SportyNet (TV)", "Disney+ Premium"] },
-        { league: "LaLiga", flag: "🇪🇸", time: "17:00", home: "Deportivo La Coruña", away: "Real Madrid", channels: ["CazéTV"] }
+        { league: "Serie A Italiana", flag: "🇮🇹", date: "20/12", time: "08:30", home: "Fiorentina", away: "Bologna", channels: ["SportyNet (TV)", "SportyNet (YouTube)", "Disney+ Premium"] },
+        { league: "LaLiga", flag: "🇪🇸", date: "20/12", time: "10:00", home: "Rayo Vallecano", away: "Málaga", channels: ["CazéTV"] },
+        { league: "Eredivisie", flag: "🇳🇱", date: "20/12", time: "10:30", home: "Feyenoord", away: "Twente", channels: ["Disney+ Premium"] },
+        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", date: "20/12", time: "11:00", home: "Brighton", away: "Ipswich Town", channels: ["ESPN", "Disney+ Premium"] },
+        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", date: "20/12", time: "11:00", home: "Nottingham Forest", away: "Everton", channels: ["ESPN 4", "Disney+ Premium"] },
+        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", date: "20/12", time: "11:00", home: "Sunderland", away: "Crystal Palace", channels: ["ESPN Brasil (YouTube)", "Disney+ Premium"] },
+        { league: "Bundesliga", flag: "🇩🇪", date: "20/12", time: "11:30", home: "Freiburg", away: "Stuttgart", channels: ["SportyNet (TV)", "SportyNet (YouTube)", "OneFootball"] },
+        { league: "LaLiga", flag: "🇪🇸", date: "20/12", time: "12:15", home: "Celta de Vigo", away: "Atlético de Madrid", channels: ["CazéTV"] },
+        { league: "Eredivisie", flag: "🇳🇱", date: "20/12", time: "12:45", home: "Go Ahead Eagles", away: "Ajax", channels: ["ESPN 3", "Disney+ Premium"] },
+        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", date: "20/12", time: "13:30", home: "Arsenal", away: "Manchester United", note: "Clássico", channels: ["ESPN", "Disney+ Premium"] },
+        { league: "Serie A Italiana", flag: "🇮🇹", date: "20/12", time: "14:00", home: "Genoa", away: "Udinese", channels: ["ESPN Brasil (YouTube)", "Disney+ Premium"] },
+        { league: "Paulistão Feminino", flag: "🇧🇷", date: "20/12", time: "15:30", home: "Ferroviária (F)", away: "Palmeiras (F)", note: "Final • Volta", channels: ["Globo (SP)", "SporTV", "CazéTV", "HBO Max"] },
+        { league: "Serie A Italiana", flag: "🇮🇹", date: "20/12", time: "16:45", home: "Atalanta", away: "Napoli", channels: ["SportyNet (TV)", "Disney+ Premium"] },
+        { league: "LaLiga", flag: "🇪🇸", date: "20/12", time: "17:00", home: "Deportivo La Coruña", away: "Real Madrid", channels: ["CazéTV"] }
       ]
     };
 
-    // Mapa automático de escudos (se você também colocar homeLogo/awayLogo no jogos.json, ele usa o do JSON)
     const LEAGUE_LOGOS = {
+      "Campeonato Brasileiro": "https://a.espncdn.com/i/leaguelogos/soccer/500/85.png",
       "Premier League": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "LaLiga": "https://a.espncdn.com/i/leaguelogos/soccer/500/15.png",
       "Serie A Italiana": "https://a.espncdn.com/i/leaguelogos/soccer/500/12.png",
@@ -352,6 +182,7 @@
     };
 
     const TEAM_LOGOS = {
+      "Flamengo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
       "Arsenal": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
       "Manchester United": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
       "Brighton": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
@@ -381,7 +212,7 @@
       "Palmeiras (F)": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png"
     };
 
-    let MATCHES = FALLBACK_DATA.matches;
+    let DATA = FALLBACK_DATA;
     let currentTab = "agenda", selectedLeague = "Todas", selectedChannel = "Todos";
 
     const initials = (name) => name.replace(/\(F\)/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
@@ -404,23 +235,31 @@
       if (s.includes("espn")) return "ch-espn";
       if (s.includes("disney")) return "ch-disney";
       if (s.includes("sportv") || s.includes("globo")) return "ch-sportv";
+      if (s.includes("premiere")) return "ch-premiere";
       if (s.includes("cazétv") || s.includes("youtube") || s.includes("goat")) return "ch-yt";
+      if (s.includes("definir") || s.includes("confirmar")) return "ch-tbd";
       return "ch-other";
     };
 
-    const getStatus = (t) => {
-      const now = new Date(), [h, m] = t.split(":").map(Number), start = new Date();
-      start.setHours(h, m, 0, 0);
+    const getStatus = (m) => {
+      if (!m.time || !m.time.includes(":")) return { key: "tbd", label: "A definir", cls: "st-tbd" };
+      const now = new Date(), [h, min] = m.time.split(":").map(Number), start = new Date();
+      start.setHours(h, min, 0, 0);
       const diff = (now - start) / 60000;
       if (diff >= 0 && diff <= 115) return { key: "live", label: "Ao vivo", cls: "st-live" };
       if (diff > 115) return { key: "done", label: "Encerrado", cls: "st-done" };
       return { key: "up", label: "Em breve", cls: "st-up" };
     };
 
-    const matchCard = (m) => {
-      const st = getStatus(m.time);
+    const channelsHtml = (channels) => {
+      const list = Array.isArray(channels) && channels.length ? channels : ["Canal a confirmar"];
+      return list.map(c => `<span class="ch ${chClass(c)}">📺 ${c}</span>`).join("");
+    };
+
+    const matchCard = (m, isPinned = false) => {
+      const st = getStatus(m);
       return `
-        <article class="match ${st.key === "done" ? "done" : ""}">
+        <article class="match ${st.key === "done" && !isPinned ? "done" : ""}">
           <div class="match-meta-row">
             <span>${m.flag || "⚽"} ${m.league}${m.note ? ` • ${m.note}` : ""}</span>
             <span class="status ${st.cls}">${st.label}</span>
@@ -431,29 +270,44 @@
               ${crestHtml(m.home, m.homeLogo)}
             </div>
             <div class="center-time">
-              <span class="time">${m.time}</span>
-              <span class="vs">vs</span>
+              <span class="time">${m.time || "--:--"}</span>
+              <span class="date-sub">${m.date || "Hoje"}</span>
             </div>
             <div class="team away">
               ${crestHtml(m.away, m.awayLogo)}
               <span class="team-name">${m.away}</span>
             </div>
           </div>
-          <div class="channels">
-            ${m.channels.map(c => `<span class="ch ${chClass(c)}">📺 ${c}</span>`).join("")}
-          </div>
+          <div class="channels">${channelsHtml(m.channels)}</div>
         </article>
       `;
     };
 
+    function renderPinned() {
+      const el = document.getElementById("pinnedSection");
+      const fromMatches = (DATA.matches || []).filter(m => m.home === PINNED_TEAM || m.away === PINNED_TEAM);
+      const pinnedList = (DATA.pinned_matches && DATA.pinned_matches.length) ? DATA.pinned_matches : fromMatches;
+
+      el.innerHTML = `
+        <div class="pinned-card">
+          <div class="pinned-top">
+            <span class="pinned-label">📌 Time fixado • ${PINNED_TEAM}</span>
+            <span class="pinned-sub">Destaque na tela inicial</span>
+          </div>
+          ${pinnedList.map(m => matchCard(m, true)).join("")}
+        </div>
+      `;
+    }
+
     function renderChips() {
       const el = document.getElementById("chips");
+      const matches = DATA.matches || [];
       if (currentTab === "canais") {
-        const list = ["Todos", ...new Set(MATCHES.flatMap(m => m.channels))].sort((a, b) => a === "Todos" ? -1 : a.localeCompare(b));
+        const list = ["Todos", ...new Set(matches.flatMap(m => m.channels || []))].sort((a, b) => a === "Todos" ? -1 : a.localeCompare(b));
         el.innerHTML = list.map(c => `<button class="chip ${selectedChannel === c ? "active" : ""}" data-v="${c}">${c}</button>`).join("");
         el.querySelectorAll(".chip").forEach(b => b.onclick = () => { selectedChannel = b.dataset.v; render(); });
       } else {
-        const list = ["Todas", ...new Set(MATCHES.map(m => m.league))];
+        const list = ["Todas", ...new Set(matches.map(m => m.league))];
         el.innerHTML = list.map(l => {
           const icon = LEAGUE_LOGOS[l] ? `<img src="${LEAGUE_LOGOS[l]}" alt="" />` : "";
           return `<button class="chip ${selectedLeague === l ? "active" : ""}" data-v="${l}">${icon}${l}</button>`;
@@ -463,16 +317,19 @@
     }
 
     function render() {
+      renderPinned();
       renderChips();
       const q = document.getElementById("search").value.trim().toLowerCase();
       const app = document.getElementById("app");
-      const list = MATCHES.filter(m => {
+      const matches = DATA.matches || [];
+
+      const list = matches.filter(m => {
         if (currentTab !== "canais" && selectedLeague !== "Todas" && m.league !== selectedLeague) return false;
-        if (currentTab === "canais" && selectedChannel !== "Todos" && !m.channels.includes(selectedChannel)) return false;
-        if (currentTab === "ao-vivo" && getStatus(m.time).key === "done") return false;
-        if (q && !`${m.home} ${m.away} ${m.league} ${m.channels.join(" ")}`.toLowerCase().includes(q)) return false;
+        if (currentTab === "canais" && selectedChannel !== "Todos" && !(m.channels || []).includes(selectedChannel)) return false;
+        if (currentTab === "ao-vivo" && getStatus(m).key === "done") return false;
+        if (q && !`${m.home} ${m.away} ${m.league} ${(m.channels || []).join(" ")}`.toLowerCase().includes(q)) return false;
         return true;
-      }).sort((a, b) => a.time.localeCompare(b.time));
+      }).sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.time || "").localeCompare(b.time || ""));
 
       if (!list.length) return (app.innerHTML = `<div class="empty">Nenhum jogo encontrado para este filtro.</div>`);
 
@@ -485,11 +342,11 @@
               ${leagueLogoHtml(lg, d.logo, d.flag)}
               <div class="league-title">${lg}</div>
             </div>
-            ${d.items.map(matchCard).join("")}
+            ${d.items.map(m => matchCard(m, false)).join("")}
           </section>
         `).join("");
       } else {
-        app.innerHTML = list.map(matchCard).join("");
+        app.innerHTML = list.map(m => matchCard(m, false)).join("");
       }
     }
 
@@ -506,14 +363,14 @@
         const res = await fetch("./jogos.json?t=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data.matches) && data.matches.length) MATCHES = data.matches;
-          document.getElementById("dateBadge").textContent = data.updated_at || FALLBACK_DATA.updated_at;
-        } else {
-          document.getElementById("dateBadge").textContent = FALLBACK_DATA.updated_at;
+          DATA = {
+            updated_at: data.updated_at || FALLBACK_DATA.updated_at,
+            pinned_matches: Array.isArray(data.pinned_matches) ? data.pinned_matches : FALLBACK_DATA.pinned_matches,
+            matches: Array.isArray(data.matches) && data.matches.length ? data.matches : FALLBACK_DATA.matches
+          };
         }
-      } catch {
-        document.getElementById("dateBadge").textContent = FALLBACK_DATA.updated_at;
-      }
+      } catch {}
+      document.getElementById("dateBadge").textContent = DATA.updated_at;
       render();
     })();
   </script>
