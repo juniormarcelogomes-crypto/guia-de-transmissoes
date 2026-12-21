@@ -1,203 +1,32 @@
 {
-  "updated_at": "20/12/2026 15:42 • Brasília",
+  "updated_at": "21/12/2026 07:43 • Brasília",
   "pinned_matches": [],
   "matches": [
     {
-      "league": "Serie A Italiana",
-      "flag": "🇮🇹",
-      "date": "20/12",
-      "time": "08:30",
-      "home": "Fiorentina",
-      "away": "Bologna",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "SportyNet (TV)",
-        "SportyNet (YouTube)",
-        "Disney+ Premium"
-      ]
-    },
-    {
       "league": "LaLiga",
       "flag": "🇪🇸",
-      "date": "20/12",
-      "time": "10:00",
-      "home": "Rayo Vallecano",
-      "away": "Málaga",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "CazéTV"
-      ]
-    },
-    {
-      "league": "Eredivisie",
-      "flag": "🇳🇱",
-      "date": "20/12",
-      "time": "10:30",
-      "home": "Feyenoord",
-      "away": "Twente",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "Disney+ Premium"
-      ]
-    },
-    {
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "date": "20/12",
-      "time": "11:00",
-      "home": "Brighton",
-      "away": "Ipswich Town",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "ESPN",
-        "Disney+ Premium"
-      ]
-    },
-    {
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "date": "20/12",
-      "time": "11:00",
-      "home": "Nottingham Forest",
-      "away": "Everton",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "ESPN 4",
-        "Disney+ Premium"
-      ]
-    },
-    {
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "date": "20/12",
-      "time": "11:00",
-      "home": "Sunderland",
-      "away": "Crystal Palace",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "ESPN Brasil (YouTube)",
-        "Disney+ Premium"
-      ]
-    },
-    {
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "date": "20/12",
-      "time": "11:30",
-      "home": "Freiburg",
-      "away": "Stuttgart",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "SportyNet (TV)",
-        "SportyNet (YouTube)",
-        "OneFootball"
-      ]
-    },
-    {
-      "league": "LaLiga",
-      "flag": "🇪🇸",
-      "date": "20/12",
-      "time": "12:15",
-      "home": "Celta de Vigo",
-      "away": "Atlético de Madrid",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "CazéTV"
-      ]
-    },
-    {
-      "league": "Eredivisie",
-      "flag": "🇳🇱",
-      "date": "20/12",
-      "time": "12:45",
-      "home": "Go Ahead Eagles",
-      "away": "Ajax",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "ESPN 3",
-        "Disney+ Premium"
-      ]
-    },
-    {
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "date": "20/12",
-      "time": "13:30",
-      "home": "Arsenal",
-      "away": "Manchester United",
-      "home_logo": "",
-      "away_logo": "",
-      "note": "Clássico",
-      "channels": [
-        "ESPN",
-        "Disney+ Premium"
-      ]
-    },
-    {
-      "league": "Serie A Italiana",
-      "flag": "🇮🇹",
-      "date": "20/12",
-      "time": "14:00",
-      "home": "Genoa",
-      "away": "Udinese",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "ESPN Brasil (YouTube)",
-        "Disney+ Premium"
-      ]
-    },
-    {
-      "league": "Paulistão Feminino",
-      "flag": "🇧🇷",
-      "date": "20/12",
-      "time": "15:30",
-      "home": "Ferroviária (F)",
-      "away": "Palmeiras (F)",
-      "home_logo": "",
-      "away_logo": "",
-      "note": "Final • Volta",
-      "channels": [
-        "Globo (SP)",
-        "SporTV",
-        "CazéTV",
-        "HBO Max"
-      ]
-    },
-    {
-      "league": "Serie A Italiana",
-      "flag": "🇮🇹",
-      "date": "20/12",
-      "time": "16:45",
-      "home": "Atalanta",
-      "away": "Napoli",
-      "home_logo": "",
-      "away_logo": "",
-      "channels": [
-        "SportyNet (TV)",
-        "Disney+ Premium"
-      ]
-    },
-    {
-      "league": "LaLiga",
-      "flag": "🇪🇸",
-      "date": "20/12",
+      "date": "21/12",
       "time": "17:00",
-      "home": "Deportivo La Coruña",
-      "away": "Real Madrid",
-      "home_logo": "",
-      "away_logo": "",
+      "home": "Athletic Club",
+      "away": "Real Betis",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
       "channels": [
         "CazéTV"
+      ]
+    },
+    {
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "date": "21/12",
+      "time": "17:00",
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "channels": [
+        "ESPN",
+        "Disney+ Premium"
       ]
     }
   ]
