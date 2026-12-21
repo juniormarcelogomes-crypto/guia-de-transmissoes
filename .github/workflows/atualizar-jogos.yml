@@ -2,9 +2,9 @@ name: Atualizar Jogos
 
 on:
   schedule:
-    - cron: "0 9 * * *"
-    - cron: "0 18 * * *"
-  workflow_dispatch:
+    - cron: "0 10 * * *"   # 07:00 BRT
+    - cron: "0 16 * * *"   # 13:00 BRT
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -14,22 +14,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Atualizar carimbo
-        run: |
-          python3 - <<'EOF'
-          import json
-          from datetime import datetime, timezone, timedelta
-          brt = timezone(timedelta(hours=-3))
-          now = datetime.now(brt).strftime("%d/%m/%Y %H:%M • Brasília")
-          with open("jogos.json", "r", encoding="utf-8") as f:
-              data = json.load(f)
-          data["updated_at"] = now
-          with open("jogos.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, ensure_ascii=False, indent=2)
-          EOF
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Atualizar jogos.json com escudos reais
+        run: python scripts/atualizar_jogos.py
+
       - name: Commit se mudou
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add jogos.json
-          git diff --cached --quiet || (git commit -m "chore: atualiza jogos.json" && git push)
+          git diff --cached --quiet || (git commit -m "chore: atualiza jogos.json e escudos" && git push)
