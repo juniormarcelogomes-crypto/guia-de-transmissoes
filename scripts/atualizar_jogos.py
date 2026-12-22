@@ -51,7 +51,7 @@ def load_current_json() -> dict:
     return {"pinned_matches": [], "matches": []}
 
 
-def fetch_league_events(slug: str) -> list[dict]:
+def fetch_league_events(slug: str) -> list[dict] | None:
     url = (
         f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
         f"?dates={today_espn}"
@@ -70,7 +70,7 @@ def fetch_league_events(slug: str) -> list[dict]:
             return events if isinstance(events, list) else []
     except Exception as exc:
         print(f"[WARN] Falha ao buscar {slug}: {exc}")
-        return []
+        return None
 
 
 def main() -> None:
@@ -86,9 +86,13 @@ def main() -> None:
 
     matches_out = []
     seen_keys = set()
+    failed = False
 
     for slug, (league_name, flag) in LEAGUES.items():
         events = fetch_league_events(slug)
+        if events is None:
+            failed = True
+            continue
 
         for event in events:
             comps = event.get("competitions") or []
@@ -149,10 +153,16 @@ def main() -> None:
             if isinstance(prev.get("note"), str) and prev["note"].strip():
                 entry["note"] = prev["note"].strip()
 
+            # Mantém os links do YouTube cadastrados à mão (mesmo jogo, mesma data).
+            if prev.get("date") == date_str:
+                for field in ("youtubeLiveUrl", "youtubeChannelUrl", "youtubeBroadcaster"):
+                    if prev.get(field):
+                        entry[field] = prev[field]
+
             matches_out.append(entry)
 
-    if not matches_out:
-        print("[INFO] Nenhum jogo retornado pela ESPN hoje; mantendo jogos.json atual.")
+    if not matches_out and failed:
+        print("[INFO] Falha na consulta à ESPN; mantendo jogos.json atual.")
         return
 
     output = {
