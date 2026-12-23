@@ -164,7 +164,8 @@
     .time { font-size: 1rem; font-weight: 900; font-variant-numeric: tabular-nums; color: #fff; }
     .date-sub { font-size: 0.66rem; font-weight: 600; color: var(--muted); margin-top: 1px; }
 
-    .channels { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .channels { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .broadcast-source { color: var(--muted, #9ca3af); font-size: 11px; text-decoration: underline; text-underline-offset: 2px; margin-left: 2px; }
     .ch { font-size: 0.73rem; font-weight: 800; padding: 5px 10px; border-radius: 8px; border: 1px solid transparent; }
     .ch-espn { background: linear-gradient(135deg, rgba(225,29,72,0.28), rgba(190,18,60,0.22)); color: #fecdd3; border-color: rgba(244,63,94,0.5); }
     .ch-disney { background: linear-gradient(135deg, rgba(2,132,199,0.28), rgba(3,105,161,0.22)); color: #bae6fd; border-color: rgba(56,189,248,0.5); }
@@ -315,9 +316,14 @@
       return { key: "up", label: "Em breve", cls: "st-up" };
     };
 
-    const channelsHtml = (channels) => {
+    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
+
+    const channelsHtml = (channels, sourceUrl) => {
       const list = Array.isArray(channels) && channels.length ? channels : ["Transmissão não confirmada"];
-      return list.map(c => `<span class="ch ${chClass(c)}">📺 ${c}</span>`).join("");
+      const badges = list.map(c => `<span class="ch ${chClass(c)}">📺 ${escapeHtml(c)}</span>`).join("");
+      const safeUrl = typeof sourceUrl === "string" && /^https:\/\/(sporty\.live|app\.sporty\.live)\//.test(sourceUrl) ? sourceUrl : "";
+      const source = safeUrl && channels && channels.length ? `<a class="broadcast-source" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Ver fonte ↗</a>` : "";
+      return badges + source;
     };
 
     const matchCard = (m, isPinned = false) => {
@@ -337,7 +343,7 @@
             <div class="center-time"><span class="time">${centerTop}</span><span class="date-sub">${centerSub}</span></div>
             <div class="team away">${crestHtml(m.away, aLogo)}<span class="team-name">${m.away}</span></div>
           </div>
-          <div class="channels">${channelsHtml(m.channels)}</div>
+          <div class="channels">${channelsHtml(m.channels, m.broadcast_url)}</div>
         </article>
       `;
     };
