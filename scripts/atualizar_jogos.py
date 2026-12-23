@@ -1,4 +1,5 @@
 import json
+import re
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -35,7 +36,8 @@ LEAGUE_META = {
     "fra.coupe_de_france": ("Copa da França", "🇫🇷", ["CazéTV"]),
 }
 
-TOP_TEAMS = {
+# Match por PALAVRA INTEIRA (evita falsos positivos como "Inter" em "Internacional")
+TOP_TEAMS = [
     # Brasil (principais)
     "flamengo",
     "palmeiras",
@@ -72,18 +74,16 @@ TOP_TEAMS = {
     "inter milan",
     "internazionale",
     "ac milan",
-    "milan",
     "juventus",
     "napoli",
     "as roma",
-    "roma",
     "bayern munich",
     "borussia dortmund",
     "bayer leverkusen",
     "paris saint-germain",
     "psg",
     "benfica",
-    "porto",
+    "fc porto",
     "sporting cp",
 
     # Arábia Saudita (principais / grandes estrelas)
@@ -99,7 +99,45 @@ TOP_TEAMS = {
     "al-qadsiah",
     "al ettifaq",
     "al-ettifaq",
-}
+]
+
+# Exclui jogos femininos, base e reservas
+EXCLUDE_KEYWORDS = [
+    "(f)", "women", "feminino", "fem.", "u17", "u19", "u20", "u21", "u23",
+    "sub-17", "sub-20", "sub-23", "reserves", "ii", "b team", "youth",
+]
+
+# Times que costumam ter homônimos em outros países (ex.: Barcelona de Guayaquil, Arsenal de Sarandí)
+HOMONYM_EXCLUDE = [
+    "barcelona sc",
+    "barcelona guayaquil",
+    "arsenal de sarandí",
+    "arsenal sarandi",
+    "inter miami",
+    "inter turku",
+    "inter de limeira",
+    "milan futuro",
+    "juventus next gen",
+    "real madrid castilla",
+    "barcelona atlètic",
+    "barcelona b",
+    "benfica b",
+    "porto b",
+    "sporting b",
+    "psg academy",
+    "santos laguna",
+    "sporting kansas",
+    "sporting gijón",
+    "sporting gijon",
+    "atletico san luis",
+    "atlético san luis",
+    "botafogo-sp",
+    "botafogo-pb",
+    "fluminense-pi",
+    "santos-ap",
+]
+
+TEAM_PATTERNS = [re.compile(r"\b" + re.escape(t) + r"\b", re.IGNORECASE) for t in TOP_TEAMS]
 
 JOGOS_PATH = Path("jogos.json")
 
@@ -127,7 +165,6 @@ def load_current_json() -> dict:
 
 
 def fetch_all_soccer_events(date_espn: str) -> list[dict] | None:
-    """Busca TODOS os jogos de futebol do dia (ligas, copas, supercopas, amistosos)."""
     url = (
         f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard"
         f"?dates={date_espn}"
@@ -149,17 +186,55 @@ def fetch_all_soccer_events(date_espn: str) -> list[dict] | None:
         return None
 
 
+def is_excluded_team(name: str) -> bool:
+    low = name.lower().strip()
+    for h in HOMONYM_EXCLUDE:
+        if h in low:
+            return True
+    for kw in EXCLUDE_KEYWORDS:
+        if kw in low:
+            return True
+    return False
+
+
 def is_tracked_team(name: str) -> bool:
-    low = name.lower()
-    return any(t in low for t in TOP_TEAMS)
+    if is_excluded_team(name):
+        return False
+    return any(p.search(name) for p in TEAM_PATTERNS)
+
+
+def extract_broadcasts_from_comp(comp: dict) -> list[str]:
+    found = []
+    # 1. broadcasts direto na competition
+    for b in (comp.get("broadcasts") or []):
+        if isinstance(b, dict):
+            for n in (b.get("names") or []):
+                if n and str(n).strip():
+                    found.append(str(n).strip())
+            if b.get("shortName") and str(b["shortName"]).strip():
+                found.append(str(b["shortName"]).strip())
+    # 2. geoBroadcasts
+    for gb in (comp.get("geoBroadcasts") or []):
+        if isinstance(gb, dict):
+            media = gb.get("media") or {}
+            short_n = (media.get("shortName") or "").strip()
+            if short_n:
+                found.append(short_n)
+    # Remove duplicados preservando ordem
+    dedup = []
+    seen = set()
+    for item in found:
+        low = item.lower()
+        if low not in seen:
+            seen.add(low)
+            dedup.append(item)
+    return dedup
 
 
 def resolve_league_info(event: dict, comp: dict) -> tuple[str, str, list[str]]:
-    """Extrai nome da competição/copa e mapeia bandeira/canais."""
     slug = ""
     raw_name = ""
 
-    # A ESPN no endpoint /all costuma preencher midsizeName ou league em season/competition
     season = event.get("season") or {}
     if isinstance(season, dict) and season.get("slug"):
         slug = str(season["slug"]).lower()
@@ -181,7 +256,6 @@ def resolve_league_info(event: dict, comp: dict) -> tuple[str, str, list[str]]:
     if slug in LEAGUE_META:
         return LEAGUE_META[slug]
 
-    # Tenta inferir por palavras-chave no nome da competição
     low = raw_name.lower()
     if "saudi" in low or "arab" in low:
         return (raw_name or "Futebol Saudita", "🇸🇦", ["BandSports", "Canal GOAT"])
@@ -191,15 +265,15 @@ def resolve_league_info(event: dict, comp: dict) -> tuple[str, str, list[str]]:
         return (raw_name, "🌎", ["ESPN", "Disney+ Premium", "Globo", "Paramount+"])
     if "copa do brasil" in low or "brasileir" in low:
         return (raw_name, "🇧🇷", ["SporTV", "Premiere"])
-    if "premier league" in low or "fa cup" in low or "carabao" in low:
+    if "premier league" in low or "fa cup" in low or "carabao" in low or "english" in low:
         return (raw_name, "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ["ESPN", "Disney+ Premium"])
-    if "laliga" in low or "copa del rey" in low or "spanish super" in low:
+    if "laliga" in low or "copa del rey" in low or "spanish" in low:
         return (raw_name, "🇪🇸", ["ESPN", "Disney+ Premium"])
-    if "serie a" in low or "coppa italia" in low or "italian super" in low:
+    if "serie a" in low or "coppa italia" in low or "italian" in low:
         return (raw_name, "🇮🇹", ["Disney+ Premium"])
-    if "bundesliga" in low or "dfb" in low:
+    if "bundesliga" in low or "dfb" in low or "german" in low:
         return (raw_name, "🇩🇪", ["SportyNet (TV)", "OneFootball"])
-    if "ligue 1" in low or "coupe de france" in low:
+    if "ligue 1" in low or "coupe de france" in low or "french" in low:
         return (raw_name, "🇫🇷", ["CazéTV"])
 
     return (raw_name or "Copa / Torneio", "⚽", ["Canal a confirmar"])
@@ -235,7 +309,12 @@ def build_matches(raw_events: list[dict], previous_map: dict) -> list[dict]:
         if not home_name or not away_name:
             continue
 
-        # FILTRO PRINCIPAL: apenas pelos times acompanhados (em qualquer liga/copa/supercopa)
+        # Ignora jogos femininos/base/reservas pelo nome do evento ou dos times
+        event_name = str(event.get("name") or "").lower()
+        if any(k in event_name for k in ("women", "feminino", "u17", "u19", "u20", "u21", "u23")):
+            continue
+
+        # FILTRO PRINCIPAL: apenas times acompanhados (palavra inteira + sem homônimos)
         if not (is_tracked_team(home_name) or is_tracked_team(away_name)):
             continue
 
@@ -253,11 +332,14 @@ def build_matches(raw_events: list[dict], previous_map: dict) -> list[dict]:
         seen_keys.add(key)
 
         league_name, flag, default_channels = resolve_league_info(event, comp)
+        api_broadcasts = extract_broadcasts_from_comp(comp)
 
         prev = previous_map.get(key) or {}
         prev_channels = prev.get("channels")
-        if isinstance(prev_channels, list) and prev_channels:
+        if isinstance(prev_channels, list) and prev_channels and prev_channels != ["Canal a confirmar"]:
             channels = prev_channels
+        elif api_broadcasts:
+            channels = api_broadcasts
         else:
             channels = default_channels
 
@@ -340,7 +422,7 @@ def main() -> None:
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"[OK] jogos.json atualizado com {len(matches_out)} jogos (filtro por times).")
+    print(f"[OK] jogos.json atualizado com {len(matches_out)} jogos (filtro estrito por times + canais).")
 
 
 if __name__ == "__main__":
