@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 10 * * *"   # 07:00 BRT
     - cron: "0 16 * * *"   # 13:00 BRT
+    - cron: "0 22 * * *"   # 19:00 BRT
+  push:
+    branches: [main]
+    paths-ignore:
+      - "jogos.json"
   workflow_dispatch: {}
 
 permissions:
