@@ -8,65 +8,18 @@ BRT = timezone(timedelta(hours=-3))
 now_brt = datetime.now(BRT)
 updated_label = now_brt.strftime("%d/%m/%Y %H:%M • Brasília")
 
-DAYS_AHEAD = 7  # 7 dias x 2 execuções/dia = 14 req/dia (folgado no limite de 100/dia)
+DAYS_AHEAD = 7
 JOGOS_PATH = Path("jogos.json")
 
 API_KEY = os.environ.get("FOOTBALL_API_KEY", "").strip()
 BASE_URL = "https://v3.football.api-sports.io"
 
-# IDs numéricos exatos dos clubes acompanhados na API-Football
-# (elimina homônimos como Santos Laguna, Maringá, base e feminino)
 ALLOWED_TEAM_IDS = {
-    # Brasil (principais)
-    127,   # Flamengo
-    121,   # Palmeiras
-    120,   # Botafogo
-    124,   # Fluminense
-    133,   # Vasco da Gama
-    126,   # São Paulo
-    131,   # Corinthians
-    128,   # Santos
-    1062,  # Atlético Mineiro
-    135,   # Cruzeiro
-    130,   # Grêmio
-    119,   # Internacional
-    134,   # Athletico-PR
-    118,   # Bahia
-    154,   # Fortaleza
-
-    # Europa (principais)
-    42,    # Arsenal
-    49,    # Chelsea
-    40,    # Liverpool
-    50,    # Manchester City
-    33,    # Manchester United
-    47,    # Tottenham
-    541,   # Real Madrid
-    529,   # Barcelona
-    530,   # Atlético de Madrid
-    505,   # Inter de Milão
-    489,   # AC Milan
-    496,   # Juventus
-    492,   # Napoli
-    497,   # AS Roma
-    157,   # Bayern de Munique
-    165,   # Borussia Dortmund
-    168,   # Bayer Leverkusen
-    85,    # PSG
-    211,   # Benfica
-    212,   # FC Porto
-    228,   # Sporting CP
-
-    # Arábia Saudita (principais)
-    2932,  # Al Hilal
-    2939,  # Al Nassr
-    2938,  # Al Ittihad
-    2929,  # Al Ahli
-    2934,  # Al Ettifaq
-    2937,  # Al Qadsiah
+    127, 121, 120, 124, 133, 126, 131, 128, 1062, 135, 130, 119, 134, 118, 154,
+    42, 49, 40, 50, 33, 47, 541, 529, 530, 505, 489, 496, 492, 497, 157, 165, 168, 85, 211, 212, 228,
+    2932, 2939, 2938, 2929, 2934, 2937,
 }
 
-# Mapa 100% brasileiro por league.id (ignora transmissões estrangeiras)
 BR_CHANNELS_BY_LEAGUE = {
     71: ("Brasileirão Série A", "🇧🇷", ["Premiere", "SporTV"]),
     73: ("Copa do Brasil", "🇧🇷", ["SporTV", "Premiere", "Amazon Prime Video"]),
@@ -95,8 +48,7 @@ BR_CHANNELS_BY_LEAGUE = {
 
 def api_get(path: str) -> dict | None:
     if not API_KEY:
-        print("[ERRO] FOOTBALL_API_KEY não configurada nos Secrets do repositório.")
-        return None
+        raise RuntimeError("FOOTBALL_API_KEY ausente nos Secrets do GitHub.")
     req = urllib.request.Request(
         f"{BASE_URL}{path}",
         headers={
@@ -105,12 +57,8 @@ def api_get(path: str) -> dict | None:
             "User-Agent": "Mozilla/5.0",
         },
     )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except Exception as exc:
-        print(f"[WARN] Falha API-Football {path}: {exc}")
-        return None
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
 
 def load_current_json() -> dict:
@@ -127,20 +75,16 @@ def main() -> None:
     current = load_current_json()
     matches_out = []
     seen_fids = set()
+    api_ok_days = 0
 
     for offset in range(DAYS_AHEAD):
         day = (now_brt + timedelta(days=offset)).strftime("%Y-%m-%d")
         payload = api_get(f"/fixtures?date={day}&timezone=America/Sao_Paulo")
-        if not payload:
+        if not payload or payload.get("errors"):
+            print(f"[WARN] {day}: {payload.get('errors') if payload else 'resposta vazia'}")
             continue
-        errors = payload.get("errors")
-        if errors:
-            print(f"[WARN] Erros API em {day}: {errors}")
-            continue
-
+        api_ok_days += 1
         items = payload.get("response") or []
-        print(f"[INFO] {day}: {len(items)} jogos recebidos.")
-
         for item in items:
             league = item.get("league") or {}
             teams = item.get("teams") or {}
@@ -154,10 +98,7 @@ def main() -> None:
 
             home = teams.get("home") or {}
             away = teams.get("away") or {}
-            home_id = home.get("id")
-            away_id = away.get("id")
-
-            if home_id not in ALLOWED_TEAM_IDS and away_id not in ALLOWED_TEAM_IDS:
+            if home.get("id") not in ALLOWED_TEAM_IDS and away.get("id") not in ALLOWED_TEAM_IDS:
                 continue
 
             fid = fixture.get("id")
@@ -199,18 +140,16 @@ def main() -> None:
 
     matches_out.sort(key=lambda m: (m["iso_date"], m["time"]))
 
-    if not matches_out and current.get("matches"):
-        print("[INFO] Nenhum jogo retornado ou erro/limite; mantendo jogos.json anterior.")
-        return
+    if api_ok_days == 0 and current.get("matches"):
+        raise RuntimeError("API-Football não retornou dados válidos em nenhum dia.")
 
     output = {
         "updated_at": updated_label,
         "pinned_matches": current.get("pinned_matches", []),
         "matches": matches_out,
     }
-    JOGOS_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
-    print(f"[OK] jogos.json atualizado com {len(matches_out)} jogos (API-Football por ID).")
+    JOGOS_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"[OK] {len(matches_out)} jogos salvos via API-Football v10.")
 
 
 if __name__ == "__main__":
