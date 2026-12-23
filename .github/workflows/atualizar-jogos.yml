@@ -2,8 +2,8 @@ name: Atualizar Jogos
 
 on:
   schedule:
-    - cron: "0 10 * * *"   # 07:00 BRT
-    - cron: "0 22 * * *"   # 19:00 BRT
+    - cron: "0 10 * * *"
+    - cron: "0 22 * * *"
   push:
     branches: [main]
     paths-ignore:
@@ -37,11 +37,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git pull --rebase --autostash origin main || true
-          git add jogos.json
-          if git diff --cached --quiet; then
+          rm -f atualizar_jogos.py
+          git rm -f --ignore-unmatch atualizar_jogos.py
+          git add -A jogos.json
+          if git diff --cached --quiet && [ -z "$(git ls-files --deleted atualizar_jogos.py)" ]; then
             echo "Nenhuma alteração em jogos.json." >> "$GITHUB_STEP_SUMMARY"
           else
-            git commit -m "chore: atualiza jogos.json e escudos (API-Football)"
+            git commit -m "chore: atualiza jogos.json (API-Football v10)"
             git push
             echo "jogos.json atualizado e enviado para main." >> "$GITHUB_STEP_SUMMARY"
           fi
