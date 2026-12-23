@@ -3,7 +3,6 @@ name: Atualizar Jogos
 on:
   schedule:
     - cron: "0 10 * * *"   # 07:00 BRT
-    - cron: "0 16 * * *"   # 13:00 BRT
     - cron: "0 22 * * *"   # 19:00 BRT
   push:
     branches: [main]
@@ -28,7 +27,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Atualizar jogos.json com escudos reais
+      - name: Atualizar jogos.json via API-Football
+        env:
+          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: python scripts/atualizar_jogos.py
 
       - name: Commit se mudou
@@ -40,7 +41,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nenhuma alteração em jogos.json." >> "$GITHUB_STEP_SUMMARY"
           else
-            git commit -m "chore: atualiza jogos.json e escudos"
+            git commit -m "chore: atualiza jogos.json e escudos (API-Football)"
             git push
             echo "jogos.json atualizado e enviado para main." >> "$GITHUB_STEP_SUMMARY"
           fi
