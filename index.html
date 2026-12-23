@@ -125,8 +125,10 @@
     .lg-laliga { --lg-color: #f97316; }
     .lg-seriea { --lg-color: #3b82f6; }
     .lg-bundes { --lg-color: #ef4444; }
-    .lg-eredivisie { --lg-color: #06b6d4; }
+    .lg-ligue1 { --lg-color: #0ea5e9; }
+    .lg-saudi { --lg-color: #16a34a; }
     .lg-br { --lg-color: #22c55e; }
+    .lg-ucl { --lg-color: #6366f1; }
 
     .match-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.75rem; color: #cbd5e1; gap: 8px; }
     @keyframes pulseLive {
@@ -172,7 +174,7 @@
     .ch-tbd { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
     .ch-other { background: rgba(100, 116, 139, 0.24); color: #e2e8f0; border-color: rgba(148, 163, 184, 0.4); }
 
-    .empty { text-align: center; color: var(--muted); padding: 36px 16px; border: 1px dashed var(--border); border-radius: 14px; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 16px; border: 1px dashed var(--border); border-radius: 14px; line-height: 1.5; }
 
     @media (max-width: 480px) {
       .scoreboard { grid-template-columns: 1fr 76px 1fr; gap: 6px; }
@@ -207,71 +209,21 @@
   <script>
     const PINNED_TEAM = "Flamengo";
 
-    const FALLBACK_DATA = {
-      updated_at: "20/12/2026 • Brasília",
-      pinned_matches: [
-        {
-          league: "Campeonato Brasileiro", flag: "🇧🇷", date: "Próximo jogo", time: "--:--",
-          home: "Flamengo", away: "Adversário", note: "Canal vinculado assim que confirmado", channels: []
-        }
-      ],
-      matches: [
-        { league: "Serie A Italiana", flag: "🇮🇹", date: "20/12", time: "08:30", home: "Fiorentina", away: "Bologna", channels: ["SportyNet (TV)", "SportyNet (YouTube)", "Disney+ Premium"] },
-        { league: "LaLiga", flag: "🇪🇸", date: "20/12", time: "10:00", home: "Rayo Vallecano", away: "Málaga", channels: ["CazéTV"] },
-        { league: "Eredivisie", flag: "🇳🇱", date: "20/12", time: "10:30", home: "Feyenoord", away: "Twente", channels: ["Disney+ Premium"] },
-        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", date: "20/12", time: "11:00", home: "Brighton", away: "Ipswich Town", channels: ["ESPN", "Disney+ Premium"] },
-        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", date: "20/12", time: "11:00", home: "Nottingham Forest", away: "Everton", channels: ["ESPN 4", "Disney+ Premium"] },
-        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", date: "20/12", time: "11:00", home: "Sunderland", away: "Crystal Palace", channels: ["ESPN Brasil (YouTube)", "Disney+ Premium"] },
-        { league: "Bundesliga", flag: "🇩🇪", date: "20/12", time: "11:30", home: "Freiburg", away: "Stuttgart", channels: ["SportyNet (TV)", "SportyNet (YouTube)", "OneFootball"] },
-        { league: "LaLiga", flag: "🇪🇸", date: "20/12", time: "12:15", home: "Celta de Vigo", away: "Atlético de Madrid", channels: ["CazéTV"] },
-        { league: "Eredivisie", flag: "🇳🇱", date: "20/12", time: "12:45", home: "Go Ahead Eagles", away: "Ajax", channels: ["ESPN 3", "Disney+ Premium"] },
-        { league: "Premier League", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", date: "20/12", time: "13:30", home: "Arsenal", away: "Manchester United", note: "Clássico", channels: ["ESPN", "Disney+ Premium"] },
-        { league: "Serie A Italiana", flag: "🇮🇹", date: "20/12", time: "14:00", home: "Genoa", away: "Udinese", channels: ["ESPN Brasil (YouTube)", "Disney+ Premium"] },
-        { league: "Paulistão Feminino", flag: "🇧🇷", date: "20/12", time: "15:30", home: "Ferroviária (F)", away: "Palmeiras (F)", note: "Final • Volta", channels: ["Globo (SP)", "SporTV", "CazéTV", "HBO Max"] },
-        { league: "Serie A Italiana", flag: "🇮🇹", date: "20/12", time: "16:45", home: "Atalanta", away: "Napoli", channels: ["SportyNet (TV)", "Disney+ Premium"] },
-        { league: "LaLiga", flag: "🇪🇸", date: "20/12", time: "17:00", home: "Deportivo La Coruña", away: "Real Madrid", channels: ["CazéTV"] }
-      ]
-    };
-
     const LEAGUE_LOGOS = {
       "Campeonato Brasileiro": "https://a.espncdn.com/i/leaguelogos/soccer/500/85.png",
+      "Brasileirão Série A": "https://a.espncdn.com/i/leaguelogos/soccer/500/85.png",
       "Premier League": "https://a.espncdn.com/i/leaguelogos/soccer/500/23.png",
       "LaLiga": "https://a.espncdn.com/i/leaguelogos/soccer/500/15.png",
       "Serie A Italiana": "https://a.espncdn.com/i/leaguelogos/soccer/500/12.png",
       "Bundesliga": "https://a.espncdn.com/i/leaguelogos/soccer/500/10.png",
-      "Eredivisie": "https://a.espncdn.com/i/leaguelogos/soccer/500/11.png",
-      "Paulistão Feminino": "https://a.espncdn.com/i/leaguelogos/soccer/500/2365.png"
+      "Ligue 1": "https://a.espncdn.com/i/leaguelogos/soccer/500/9.png",
+      "Saudi Pro League": "https://a.espncdn.com/i/leaguelogos/soccer/500/2488.png",
+      "Champions League": "https://a.espncdn.com/i/leaguelogos/soccer/500/2.png",
+      "Libertadores": "https://a.espncdn.com/i/leaguelogos/soccer/500/13.png"
     };
 
     const TEAM_LOGOS = {
-      "Flamengo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png",
-      "Arsenal": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-      "Manchester United": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-      "Brighton": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-      "Ipswich Town": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-      "Nottingham Forest": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-      "Everton": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "Sunderland": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-      "Crystal Palace": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-      "Real Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-      "Atlético de Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-      "Celta de Vigo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-      "Rayo Vallecano": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
-      "Deportivo La Coruña": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
-      "Málaga": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
-      "Fiorentina": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
-      "Bologna": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-      "Genoa": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
-      "Udinese": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-      "Atalanta": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-      "Napoli": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-      "Freiburg": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
-      "Stuttgart": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
-      "Feyenoord": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
-      "Twente": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
-      "Go Ahead Eagles": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
-      "Ajax": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
-      "Palmeiras (F)": "https://a.espncdn.com/i/teamlogos/soccer/500/2029.png"
+      "Flamengo": "https://a.espncdn.com/i/teamlogos/soccer/500/819.png"
     };
 
     const leagueClass = (lg) => {
@@ -280,15 +232,17 @@
       if (s.includes("laliga")) return "lg-laliga";
       if (s.includes("serie a")) return "lg-seriea";
       if (s.includes("bundes")) return "lg-bundes";
-      if (s.includes("eredivisie")) return "lg-eredivisie";
-      if (s.includes("brasil") || s.includes("paulist")) return "lg-br";
+      if (s.includes("ligue 1")) return "lg-ligue1";
+      if (s.includes("saudi")) return "lg-saudi";
+      if (s.includes("champions")) return "lg-ucl";
+      if (s.includes("brasil") || s.includes("copa do brasil") || s.includes("libertadores")) return "lg-br";
       return "";
     };
 
-    let DATA = FALLBACK_DATA;
+    let DATA = { updated_at: "Carregando...", pinned_matches: [], matches: [] };
     let currentTab = "agenda", selectedLeague = "Todas", selectedChannel = "Todos";
 
-    const initials = (name) => name.replace(/\(F\)/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+    const initials = (name) => (name || "?").replace(/\(F\)/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
     const crestHtml = (name, url) => {
       const src = url || TEAM_LOGOS[name];
       const fb = initials(name);
@@ -301,7 +255,7 @@
       return `<div class="league-badge"><img src="${src}" alt="${league}" loading="lazy" onerror="this.parentElement.textContent='${flag || "⚽"}'" /></div>`;
     };
     const chClass = (c) => {
-      const s = c.toLowerCase();
+      const s = (c || "").toLowerCase();
       if (s.includes("espn")) return "ch-espn";
       if (s.includes("disney")) return "ch-disney";
       if (s.includes("sportv") || s.includes("globo")) return "ch-sportv";
@@ -362,6 +316,8 @@
       const st = getStatus(m);
       const centerTop = m.score ? m.score : (m.time || "--:--");
       const centerSub = m.score ? (m.live_minute || m.time || "Placar") : (m.date || "Hoje");
+      const hLogo = m.homeLogo || m.home_logo;
+      const aLogo = m.awayLogo || m.away_logo;
       return `
         <article class="match ${leagueClass(m.league)} ${st.key === "done" && !isPinned ? "done" : ""}">
           <div class="match-meta-row">
@@ -369,19 +325,37 @@
             <span class="status ${st.cls}">${st.label}</span>
           </div>
           <div class="scoreboard">
-            <div class="team home"><span class="team-name">${m.home}</span>${crestHtml(m.home, m.homeLogo)}</div>
+            <div class="team home"><span class="team-name">${m.home}</span>${crestHtml(m.home, hLogo)}</div>
             <div class="center-time"><span class="time">${centerTop}</span><span class="date-sub">${centerSub}</span></div>
-            <div class="team away">${crestHtml(m.away, m.awayLogo)}<span class="team-name">${m.away}</span></div>
+            <div class="team away">${crestHtml(m.away, aLogo)}<span class="team-name">${m.away}</span></div>
           </div>
           <div class="channels">${channelsHtml(m.channels)}</div>
         </article>
       `;
     };
 
+    function isPinnedTeam(name) {
+      return (name || "").toLowerCase().includes(PINNED_TEAM.toLowerCase());
+    }
+
     function renderPinned() {
       const el = document.getElementById("pinnedSection");
-      const fromMatches = (DATA.matches || []).filter(m => m.home === PINNED_TEAM || m.away === PINNED_TEAM);
+      const fromMatches = (DATA.matches || []).filter(m => isPinnedTeam(m.home) || isPinnedTeam(m.away));
       const pinnedList = (DATA.pinned_matches && DATA.pinned_matches.length) ? DATA.pinned_matches : fromMatches;
+      if (!pinnedList.length) {
+        el.innerHTML = `
+          <div class="pinned-card">
+            <div class="pinned-top">
+              <span class="pinned-label">📌 Time fixado • ${PINNED_TEAM}</span>
+              <span class="countdown-pill" id="flaCountdown">Sem jogo na janela</span>
+            </div>
+            <div class="empty" style="padding: 18px 12px; border-color: rgba(248,113,113,0.35);">
+              Nenhum jogo do ${PINNED_TEAM} encontrado para hoje e os próximos 3 dias.
+            </div>
+          </div>
+        `;
+        return;
+      }
       const first = pinnedList[0] || {};
       el.innerHTML = `
         <div class="pinned-card">
@@ -417,6 +391,10 @@
       const q = document.getElementById("search").value.trim().toLowerCase();
       const app = document.getElementById("app");
       const matches = DATA.matches || [];
+      if (!matches.length) {
+        app.innerHTML = `<div class="empty">Nenhum jogo programado para os clubes acompanhados nesta janela.<br><small>Última atualização: ${DATA.updated_at}</small></div>`;
+        return;
+      }
       const list = matches.filter(m => {
         if (currentTab !== "canais" && selectedLeague !== "Todas" && m.league !== selectedLeague) return false;
         if (currentTab === "canais" && selectedChannel !== "Todos" && !(m.channels || []).includes(selectedChannel)) return false;
@@ -451,7 +429,7 @@
     setInterval(() => {
       const pinnedList = (DATA.pinned_matches && DATA.pinned_matches.length)
         ? DATA.pinned_matches
-        : (DATA.matches || []).filter(m => m.home === PINNED_TEAM || m.away === PINNED_TEAM);
+        : (DATA.matches || []).filter(m => isPinnedTeam(m.home) || isPinnedTeam(m.away));
       const pill = document.getElementById("flaCountdown");
       if (pill && pinnedList[0]) pill.textContent = getCountdownText(pinnedList[0]);
     }, 1000);
@@ -462,12 +440,14 @@
         if (res.ok) {
           const data = await res.json();
           DATA = {
-            updated_at: data.updated_at || FALLBACK_DATA.updated_at,
-            pinned_matches: Array.isArray(data.pinned_matches) ? data.pinned_matches : FALLBACK_DATA.pinned_matches,
-            matches: Array.isArray(data.matches) && data.matches.length ? data.matches : FALLBACK_DATA.matches
+            updated_at: data.updated_at || "Sem data",
+            pinned_matches: Array.isArray(data.pinned_matches) ? data.pinned_matches : [],
+            matches: Array.isArray(data.matches) ? data.matches : []
           };
         }
-      } catch {}
+      } catch {
+        DATA = { updated_at: "Erro ao carregar jogos.json", pinned_matches: [], matches: [] };
+      }
       document.getElementById("dateBadge").textContent = DATA.updated_at;
       render();
     }

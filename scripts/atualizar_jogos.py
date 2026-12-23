@@ -5,25 +5,98 @@ from pathlib import Path
 
 BRT = timezone(timedelta(hours=-3))
 now_brt = datetime.now(BRT)
-today_espn = now_brt.strftime("%Y%m%d")
 updated_label = now_brt.strftime("%d/%m/%Y %H:%M • Brasília")
 
 LEAGUES = {
     "ita.1": ("Serie A Italiana", "🇮🇹"),
     "esp.1": ("LaLiga", "🇪🇸"),
-    "ned.1": ("Eredivisie", "🇳🇱"),
     "eng.1": ("Premier League", "🏴󠁧󠁢󠁥󠁮󠁧󠁿"),
     "ger.1": ("Bundesliga", "🇩🇪"),
+    "fra.1": ("Ligue 1", "🇫🇷"),
+    "ksa.1": ("Saudi Pro League", "🇸🇦"),
     "bra.1": ("Brasileirão Série A", "🇧🇷"),
+    "bra.copa_do_brasil": ("Copa do Brasil", "🇧🇷"),
+    "conmebol.libertadores": ("Libertadores", "🌎"),
+    "uefa.champions": ("Champions League", "🇪🇺"),
 }
 
 CHANNEL_HINTS = {
     "Serie A Italiana": ["Disney+ Premium"],
     "LaLiga": ["CazéTV"],
-    "Eredivisie": ["Disney+ Premium"],
     "Premier League": ["ESPN", "Disney+ Premium"],
     "Bundesliga": ["SportyNet (TV)", "OneFootball"],
+    "Ligue 1": ["CazéTV"],
+    "Saudi Pro League": ["BandSports", "Canal GOAT"],
     "Brasileirão Série A": ["Premiere", "SporTV"],
+    "Copa do Brasil": ["SporTV", "Premiere", "Amazon Prime Video"],
+    "Libertadores": ["ESPN", "Disney+ Premium", "Globo", "Paramount+"],
+    "Champions League": ["TNT", "Max"],
+}
+
+TOP_TEAMS = {
+    # Brasil (principais)
+    "flamengo",
+    "palmeiras",
+    "botafogo",
+    "fluminense",
+    "vasco da gama",
+    "vasco",
+    "são paulo",
+    "sao paulo",
+    "corinthians",
+    "santos",
+    "atlético mineiro",
+    "atletico mineiro",
+    "cruzeiro",
+    "grêmio",
+    "gremio",
+    "internacional",
+    "athletico-pr",
+    "athletico paranaense",
+    "bahia",
+    "fortaleza",
+
+    # Europa (principais)
+    "arsenal",
+    "chelsea",
+    "liverpool",
+    "manchester city",
+    "manchester united",
+    "tottenham hotspur",
+    "real madrid",
+    "barcelona",
+    "atlético madrid",
+    "atletico madrid",
+    "inter milan",
+    "internazionale",
+    "ac milan",
+    "milan",
+    "juventus",
+    "napoli",
+    "as roma",
+    "roma",
+    "bayern munich",
+    "borussia dortmund",
+    "bayer leverkusen",
+    "paris saint-germain",
+    "psg",
+    "benfica",
+    "porto",
+    "sporting cp",
+
+    # Arábia Saudita (principais / grandes estrelas)
+    "al hilal",
+    "al-hilal",
+    "al nassr",
+    "al-nassr",
+    "al ittihad",
+    "al-ittihad",
+    "al ahli",
+    "al-ahli",
+    "al qadsiah",
+    "al-qadsiah",
+    "al ettifaq",
+    "al-ettifaq",
 }
 
 JOGOS_PATH = Path("jogos.json")
@@ -51,10 +124,10 @@ def load_current_json() -> dict:
     return {"pinned_matches": [], "matches": []}
 
 
-def fetch_league_events(slug: str) -> list[dict] | None:
+def fetch_league_events(slug: str, date_espn: str) -> list[dict] | None:
     url = (
         f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
-        f"?dates={today_espn}"
+        f"?dates={date_espn}"
     )
     req = urllib.request.Request(
         url,
@@ -69,8 +142,13 @@ def fetch_league_events(slug: str) -> list[dict] | None:
             events = payload.get("events", [])
             return events if isinstance(events, list) else []
     except Exception as exc:
-        print(f"[WARN] Falha ao buscar {slug}: {exc}")
+        print(f"[WARN] Falha ao buscar {slug} ({date_espn}): {exc}")
         return None
+
+
+def is_tracked_team(name: str) -> bool:
+    low = name.lower()
+    return any(t in low for t in TOP_TEAMS)
 
 
 def main() -> None:
@@ -80,90 +158,113 @@ def main() -> None:
     for m in current.get("matches", []):
         if not isinstance(m, dict):
             continue
-        key = f"{str(m.get('home', '')).strip().lower()}|{str(m.get('away', '')).strip().lower()}"
-        if key != "|":
-            previous_map[key] = m
+        key = (
+            f"{str(m.get('home', '')).strip().lower()}|"
+            f"{str(m.get('away', '')).strip().lower()}|"
+            f"{str(m.get('date', '')).strip()}"
+        )
+        previous_map[key] = m
+
+    dates_to_fetch = [
+        (now_brt + timedelta(days=offset)).strftime("%Y%m%d")
+        for offset in range(0, 4)  # hoje até +3 dias
+    ]
 
     matches_out = []
     seen_keys = set()
     failed = False
 
     for slug, (league_name, flag) in LEAGUES.items():
-        events = fetch_league_events(slug)
-        if events is None:
-            failed = True
-            continue
-
-        for event in events:
-            comps = event.get("competitions") or []
-            if not comps:
-                continue
-            competitors = comps[0].get("competitors") or []
-            if len(competitors) < 2:
+        for date_espn in dates_to_fetch:
+            events = fetch_league_events(slug, date_espn)
+            if events is None:
+                failed = True
                 continue
 
-            home_obj = next(
-                (c for c in competitors if c.get("homeAway") == "home"),
-                competitors[0],
-            )
-            away_obj = next(
-                (c for c in competitors if c.get("homeAway") == "away"),
-                competitors[1],
-            )
+            for event in events:
+                comps = event.get("competitions") or []
+                if not comps:
+                    continue
+                competitors = comps[0].get("competitors") or []
+                if len(competitors) < 2:
+                    continue
 
-            home_team = home_obj.get("team") or {}
-            away_team = away_obj.get("team") or {}
+                home_obj = next(
+                    (c for c in competitors if c.get("homeAway") == "home"),
+                    competitors[0],
+                )
+                away_obj = next(
+                    (c for c in competitors if c.get("homeAway") == "away"),
+                    competitors[1],
+                )
 
-            home_name = (home_team.get("displayName") or home_team.get("name") or "").strip()
-            away_name = (away_team.get("displayName") or away_team.get("name") or "").strip()
-            if not home_name or not away_name:
-                continue
+                home_team = home_obj.get("team") or {}
+                away_team = away_obj.get("team") or {}
 
-            home_logo = (home_team.get("logo") or "").strip()
-            away_logo = (away_team.get("logo") or "").strip()
+                home_name = (home_team.get("displayName") or home_team.get("name") or "").strip()
+                away_name = (away_team.get("displayName") or away_team.get("name") or "").strip()
+                if not home_name or not away_name:
+                    continue
 
-            dt = parse_espn_date(str(event.get("date") or ""))
-            date_str = dt.strftime("%d/%m") if dt else now_brt.strftime("%d/%m")
-            time_str = dt.strftime("%H:%M") if dt else "--:--"
+                # Filtra apenas os principais times (Brasil, Europa e Arábia)
+                if not (is_tracked_team(home_name) or is_tracked_team(away_name)):
+                    continue
 
-            key = f"{home_name.lower()}|{away_name.lower()}"
-            if key in seen_keys:
-                continue
-            seen_keys.add(key)
+                home_logo = (home_team.get("logo") or "").strip()
+                away_logo = (away_team.get("logo") or "").strip()
 
-            prev = previous_map.get(key) or {}
-            prev_channels = prev.get("channels")
-            if isinstance(prev_channels, list) and prev_channels:
-                channels = prev_channels
-            else:
-                channels = CHANNEL_HINTS.get(league_name, [])
+                dt = parse_espn_date(str(event.get("date") or ""))
+                iso_date = dt.strftime("%Y-%m-%d") if dt else now_brt.strftime("%Y-%m-%d")
+                date_str = dt.strftime("%d/%m") if dt else now_brt.strftime("%d/%m")
+                time_str = dt.strftime("%H:%M") if dt else "--:--"
 
-            entry = {
-                "league": league_name,
-                "flag": flag,
-                "date": date_str,
-                "time": time_str,
-                "home": home_name,
-                "away": away_name,
-                "home_logo": home_logo,
-                "away_logo": away_logo,
-                "channels": channels,
-            }
+                key = f"{home_name.lower()}|{away_name.lower()}|{date_str}"
+                if key in seen_keys:
+                    continue
+                seen_keys.add(key)
 
-            if isinstance(prev.get("note"), str) and prev["note"].strip():
-                entry["note"] = prev["note"].strip()
+                prev = previous_map.get(key) or {}
+                prev_channels = prev.get("channels")
+                if isinstance(prev_channels, list) and prev_channels:
+                    channels = prev_channels
+                else:
+                    channels = CHANNEL_HINTS.get(league_name, [])
 
-            # Mantém os links do YouTube cadastrados à mão (mesmo jogo, mesma data).
-            if prev.get("date") == date_str:
-                for field in ("youtubeLiveUrl", "youtubeChannelUrl", "youtubeBroadcaster"):
-                    if prev.get(field):
-                        entry[field] = prev[field]
+                entry = {
+                    "league": league_name,
+                    "flag": flag,
+                    "iso_date": iso_date,
+                    "date": date_str,
+                    "time": time_str,
+                    "home": home_name,
+                    "away": away_name,
+                    "home_logo": home_logo,
+                    "away_logo": away_logo,
+                    "homeLogo": home_logo,
+                    "awayLogo": away_logo,
+                    "channels": channels,
+                }
 
-            matches_out.append(entry)
+                if isinstance(prev.get("note"), str) and prev["note"].strip():
+                    entry["note"] = prev["note"].strip()
 
-    if not matches_out and failed:
-        print("[INFO] Falha na consulta à ESPN; mantendo jogos.json atual.")
-        return
+                if prev.get("date") == date_str:
+                    for field in ("youtubeLiveUrl", "youtubeChannelUrl", "youtubeBroadcaster"):
+                        if prev.get(field):
+                            entry[field] = prev[field]
+
+                matches_out.append(entry)
+
+    # Ordena cronologicamente por data ISO e horário
+    matches_out.sort(key=lambda m: (m.get("iso_date", ""), m.get("time", "")))
+
+    if not matches_out:
+        if current.get("matches"):
+            print("[INFO] Nenhum jogo encontrado na janela; mantendo matches anteriores.")
+            matches_out = current["matches"]
+        elif failed:
+            print("[INFO] Falha na consulta à ESPN; mantendo jogos.json atual.")
+            return
 
     output = {
         "updated_at": updated_label,
