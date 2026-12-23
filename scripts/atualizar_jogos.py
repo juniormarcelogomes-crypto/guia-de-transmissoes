@@ -1,4 +1,5 @@
 import json
+import os
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -7,132 +8,105 @@ BRT = timezone(timedelta(hours=-3))
 now_brt = datetime.now(BRT)
 updated_label = now_brt.strftime("%d/%m/%Y %H:%M • Brasília")
 
-DAYS_AHEAD = 14
+DAYS_AHEAD = 7
 JOGOS_PATH = Path("jogos.json")
 
-# Canais brasileiros padrão por competição/slug
-LEAGUE_META = {
-    "ita.1": ("Serie A Italiana", "🇮🇹", ["Disney+ Premium"]),
-    "esp.1": ("LaLiga", "🇪🇸", ["CazéTV"]),
-    "eng.1": ("Premier League", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ["ESPN", "Disney+ Premium"]),
-    "ger.1": ("Bundesliga", "🇩🇪", ["SportyNet (TV)", "OneFootball"]),
-    "fra.1": ("Ligue 1", "🇫🇷", ["CazéTV"]),
-    "ksa.1": ("Saudi Pro League", "🇸🇦", ["BandSports", "Canal GOAT"]),
-    "ksa.super_cup": ("Supercopa da Arábia Saudita", "🇸🇦", ["BandSports", "Canal GOAT"]),
-    "ksa.kings_cup": ("Copa do Rei da Arábia Saudita", "🇸🇦", ["BandSports", "Canal GOAT"]),
-    "bra.1": ("Brasileirão Série A", "🇧🇷", ["Premiere", "SporTV"]),
-    "bra.copa_do_brasil": ("Copa do Brasil", "🇧🇷", ["SporTV", "Premiere", "Amazon Prime Video"]),
-    "conmebol.libertadores": ("Libertadores", "🌎", ["ESPN", "Disney+ Premium", "Globo", "Paramount+"]),
-    "conmebol.sudamericana": ("Sul-Americana", "🌎", ["ESPN", "Disney+ Premium", "SBT", "Paramount+"]),
-    "uefa.champions": ("Champions League", "🇪🇺", ["TNT", "Max"]),
-    "uefa.europa": ("Europa League", "🇪🇺", ["CazéTV", "Band"]),
-    "eng.fa": ("FA Cup", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ["ESPN", "Disney+ Premium"]),
-    "eng.league_cup": ("Carabao Cup", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ["ESPN", "Disney+ Premium"]),
-    "esp.copa_del_rey": ("Copa do Rei", "🇪🇸", ["ESPN", "Disney+ Premium"]),
-    "esp.super_cup": ("Supercopa da Espanha", "🇪🇸", ["ESPN", "Disney+ Premium"]),
-    "ita.coppa_italia": ("Copa da Itália", "🇮🇹", ["CazéTV"]),
-    "ita.super_cup": ("Supercopa da Itália", "🇮🇹", ["CazéTV"]),
-    "ger.dfb_pokal": ("Copa da Alemanha", "🇩🇪", ["ESPN", "Disney+ Premium"]),
-    "fra.coupe_de_france": ("Copa da França", "🇫🇷", ["CazéTV"]),
-}
+API_KEY = os.environ.get("FOOTBALL_API_KEY", "").strip()
+BASE_URL = "https://v3.football.api-sports.io"
 
-# Exatamente os times do TOP_TEAMS da v7 (comparação exata em minúsculas)
-ALLOWED_TEAMS = {
+ALLOWED_TEAM_IDS = {
     # Brasil
-    "flamengo",
-    "cr flamengo",
-    "palmeiras",
-    "se palmeiras",
-    "botafogo",
-    "botafogo fr",
-    "fluminense",
-    "fluminense fc",
-    "vasco da gama",
-    "vasco",
-    "são paulo",
-    "sao paulo",
-    "são paulo fc",
-    "corinthians",
-    "sc corinthians paulista",
-    "santos",
-    "santos fc",
-    "atlético mineiro",
-    "atletico mineiro",
-    "clube atlético mineiro",
-    "cruzeiro",
-    "cruzeiro ec",
-    "grêmio",
-    "gremio",
-    "internacional",
-    "sc internacional",
-    "athletico-pr",
-    "athletico paranaense",
-    "bahia",
-    "ec bahia",
-    "fortaleza",
-    "fortaleza ec",
+    127,   # Flamengo
+    121,   # Palmeiras
+    120,   # Botafogo
+    124,   # Fluminense
+    133,   # Vasco da Gama
+    126,   # São Paulo
+    131,   # Corinthians
+    128,   # Santos
+    1062,  # Atlético Mineiro
+    135,   # Cruzeiro
+    130,   # Grêmio
+    119,   # Internacional
+    134,   # Athletico-PR
+    118,   # Bahia
+    154,   # Fortaleza
 
     # Europa
-    "arsenal",
-    "chelsea",
-    "liverpool",
-    "manchester city",
-    "manchester united",
-    "tottenham hotspur",
-    "real madrid",
-    "barcelona",
-    "fc barcelona",
-    "atlético madrid",
-    "atletico madrid",
-    "inter milan",
-    "internazionale",
-    "ac milan",
-    "juventus",
-    "napoli",
-    "as roma",
-    "bayern munich",
-    "borussia dortmund",
-    "bayer leverkusen",
-    "paris saint-germain",
-    "psg",
-    "benfica",
-    "fc porto",
-    "sporting cp",
+    42,    # Arsenal
+    49,    # Chelsea
+    40,    # Liverpool
+    50,    # Manchester City
+    33,    # Manchester United
+    47,    # Tottenham
+    541,   # Real Madrid
+    529,   # Barcelona
+    530,   # Atlético de Madrid
+    505,   # Inter de Milão
+    489,   # AC Milan
+    496,   # Juventus
+    492,   # Napoli
+    497,   # AS Roma
+    157,   # Bayern de Munique
+    165,   # Borussia Dortmund
+    168,   # Bayer Leverkusen
+    85,    # PSG
+    211,   # Benfica
+    212,   # FC Porto
+    228,   # Sporting CP
 
     # Arábia Saudita
-    "al hilal",
-    "al-hilal",
-    "al nassr",
-    "al-nassr",
-    "al ittihad",
-    "al-ittihad",
-    "al ahli",
-    "al-ahli",
-    "al qadsiah",
-    "al-qadsiah",
-    "al ettifaq",
-    "al-ettifaq",
+    2932,  # Al Hilal
+    2939,  # Al Nassr
+    2938,  # Al Ittihad
+    2929,  # Al Ahli
+    2934,  # Al Ettifaq
+    2937,  # Al Qadsiah
 }
 
-EXCLUDE_KEYWORDS = [
-    "(f)", "women", "feminino", "fem.", "u17", "u19", "u20", "u21", "u23",
-    "sub-17", "sub-20", "sub-23", "reserves", "ii", "b team", "youth",
-    "maringá", "maringa",
-]
-
-BR_ALLOWED_CHANNELS = {
-    "espn", "disney+ premium", "sportv", "premiere", "globo", "cazétv",
-    "canal goat", "bandsports", "band", "tnt", "max", "amazon prime video",
-    "paramount+", "sbt", "onefootball", "sportynet (tv)", "canal a confirmar",
+BR_CHANNELS_BY_LEAGUE = {
+    71: ("Brasileirão Série A", "🇧🇷", ["Premiere", "SporTV"]),
+    73: ("Copa do Brasil", "🇧🇷", ["SporTV", "Premiere", "Amazon Prime Video"]),
+    13: ("Libertadores", "🌎", ["ESPN", "Disney+ Premium", "Globo", "Paramount+"]),
+    11: ("Sul-Americana", "🌎", ["ESPN", "Disney+ Premium", "SBT", "Paramount+"]),
+    39: ("Premier League", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ["ESPN", "Disney+ Premium"]),
+    45: ("FA Cup", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ["ESPN", "Disney+ Premium"]),
+    48: ("Carabao Cup", "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ["ESPN", "Disney+ Premium"]),
+    140: ("LaLiga", "🇪🇸", ["CazéTV"]),
+    143: ("Copa do Rei", "🇪🇸", ["ESPN", "Disney+ Premium"]),
+    556: ("Supercopa da Espanha", "🇪🇸", ["ESPN", "Disney+ Premium"]),
+    135: ("Serie A Italiana", "🇮🇹", ["Disney+ Premium"]),
+    137: ("Copa da Itália", "🇮🇹", ["CazéTV"]),
+    547: ("Supercopa da Itália", "🇮🇹", ["CazéTV"]),
+    78: ("Bundesliga", "🇩🇪", ["SportyNet (TV)", "OneFootball"]),
+    81: ("Copa da Alemanha", "🇩🇪", ["ESPN", "Disney+ Premium"]),
+    61: ("Ligue 1", "🇫🇷", ["CazéTV"]),
+    66: ("Copa da França", "🇫🇷", ["CazéTV"]),
+    307: ("Saudi Pro League", "🇸🇦", ["BandSports", "Canal GOAT"]),
+    504: ("Copa do Rei Saudita", "🇸🇦", ["BandSports", "Canal GOAT"]),
+    826: ("Supercopa da Arábia Saudita", "🇸🇦", ["BandSports", "Canal GOAT"]),
+    2: ("Champions League", "🇪🇺", ["TNT", "Max"]),
+    3: ("Europa League", "🇪🇺", ["CazéTV", "Band"]),
 }
 
 
-def parse_espn_date(date_iso: str) -> datetime | None:
-    if not date_iso:
+def api_get(path: str) -> dict | None:
+    if not API_KEY:
+        print("[ERRO] FOOTBALL_API_KEY não configurada nos Secrets do repositório.")
         return None
+    req = urllib.request.Request(
+        f"{BASE_URL}{path}",
+        headers={
+            "x-apisports-key": API_KEY,
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0",
+        },
+    )
     try:
-        return datetime.fromisoformat(date_iso.replace("Z", "+00:00")).astimezone(BRT)
-    except ValueError:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"[WARN] Falha API-Football {path}: {exc}")
         return None
 
 
@@ -146,165 +120,85 @@ def load_current_json() -> dict:
         return {"pinned_matches": [], "matches": []}
 
 
-def fetch_all_soccer_events(date_espn: str) -> list[dict] | None:
-    url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates={date_espn}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-            events = payload.get("events", [])
-            return events if isinstance(events, list) else []
-    except Exception as exc:
-        print(f"[WARN] Falha ao buscar all ({date_espn}): {exc}")
-        return None
-
-
-def is_excluded(text: str) -> bool:
-    low = (text or "").strip().lower()
-    return any(kw in low for kw in EXCLUDE_KEYWORDS)
-
-
-def is_tracked_team(name: str) -> bool:
-    low = (name or "").strip().lower()
-    if is_excluded(low):
-        return False
-    return low in ALLOWED_TEAMS
-
-
-def resolve_league_info(event: dict, comp: dict) -> tuple[str, str, list[str]]:
-    slug = ""
-    raw_name = ""
-
-    season = event.get("season") or {}
-    if isinstance(season, dict) and season.get("slug"):
-        slug = str(season["slug"]).lower()
-
-    leagues = event.get("leagues") or []
-    if leagues and isinstance(leagues[0], dict):
-        slug = slug or str(leagues[0].get("slug") or "").lower()
-        raw_name = str(leagues[0].get("name") or leagues[0].get("abbreviation") or "").strip()
-
-    if not raw_name and isinstance(comp.get("league"), dict):
-        raw_name = str(comp["league"].get("name") or "").strip()
-        slug = slug or str(comp["league"].get("slug") or "").lower()
-
-    if slug in LEAGUE_META:
-        return LEAGUE_META[slug]
-
-    low = raw_name.lower()
-    if "saudi" in low or "arab" in low:
-        return (raw_name or "Futebol Saudita", "🇸🇦", ["BandSports", "Canal GOAT"])
-    if "champions league" in low:
-        return (raw_name, "🇪🇺", ["TNT", "Max"])
-    if "libertadores" in low:
-        return (raw_name, "🌎", ["ESPN", "Disney+ Premium", "Globo", "Paramount+"])
-    if "copa do brasil" in low or "brasileir" in low:
-        return (raw_name, "🇧🇷", ["SporTV", "Premiere"])
-    if "premier league" in low or "fa cup" in low or "carabao" in low or "english" in low:
-        return (raw_name, "🏴󠁧󠁢󠁥󠁮󠁧󠁿", ["ESPN", "Disney+ Premium"])
-    if "laliga" in low or "copa del rey" in low or "spanish" in low:
-        return (raw_name, "🇪🇸", ["ESPN", "Disney+ Premium"])
-    if "serie a" in low or "coppa italia" in low or "italian" in low:
-        return (raw_name, "🇮🇹", ["Disney+ Premium"])
-    if "bundesliga" in low or "dfb" in low or "german" in low:
-        return (raw_name, "🇩🇪", ["SportyNet (TV)", "OneFootball"])
-    if "ligue 1" in low or "coupe de france" in low or "french" in low:
-        return (raw_name, "🇫🇷", ["CazéTV"])
-
-    return (raw_name or "Copa / Torneio", "⚽", ["Canal a confirmar"])
-
-
-def sanitize_channels(channels, fallback: list[str]) -> list[str]:
-    if not isinstance(channels, list):
-        return fallback
-    clean = [c.strip() for c in channels if isinstance(c, str) and c.strip().lower() in BR_ALLOWED_CHANNELS]
-    return clean or fallback
-
-
 def main() -> None:
     current = load_current_json()
-    previous_map = {
-        f"{str(m.get('home','')).strip().lower()}|{str(m.get('away','')).strip().lower()}|{str(m.get('date','')).strip()}": m
-        for m in current.get("matches", [])
-        if isinstance(m, dict)
-    }
-
-    raw_events: list[dict] = []
-    failed = False
-    for offset in range(DAYS_AHEAD):
-        date_espn = (now_brt + timedelta(days=offset)).strftime("%Y%m%d")
-        events = fetch_all_soccer_events(date_espn)
-        if events is None:
-            failed = True
-            continue
-        raw_events.extend(events)
-
     matches_out = []
-    seen_keys = set()
+    seen_fids = set()
 
-    for event in raw_events:
-        comps = event.get("competitions") or []
-        if not comps:
+    for offset in range(DAYS_AHEAD):
+        day = (now_brt + timedelta(days=offset)).strftime("%Y-%m-%d")
+        payload = api_get(f"/fixtures?date={day}&timezone=America/Sao_Paulo")
+        if not payload:
             continue
-        comp = comps[0]
-        competitors = comp.get("competitors") or []
-        if len(competitors) < 2:
-            continue
-
-        home_obj = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
-        away_obj = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
-        home_team = home_obj.get("team") or {}
-        away_team = away_obj.get("team") or {}
-
-        home_name = (home_team.get("displayName") or home_team.get("name") or "").strip()
-        away_name = (away_team.get("displayName") or away_team.get("name") or "").strip()
-        event_name = str(event.get("name") or "")
-
-        if not home_name or not away_name:
-            continue
-        if is_excluded(event_name) or is_excluded(home_name) or is_excluded(away_name):
-            continue
-        if not (is_tracked_team(home_name) or is_tracked_team(away_name)):
+        errors = payload.get("errors")
+        if errors:
+            print(f"[WARN] Erros API em {day}: {errors}")
             continue
 
-        dt = parse_espn_date(str(event.get("date") or ""))
-        iso_date = dt.strftime("%Y-%m-%d") if dt else now_brt.strftime("%Y-%m-%d")
-        date_str = dt.strftime("%d/%m") if dt else now_brt.strftime("%d/%m")
-        time_str = dt.strftime("%H:%M") if dt else "--:--"
+        items = payload.get("response") or []
+        print(f"[INFO] {day}: {len(items)} jogos recebidos.")
 
-        key = f"{home_name.lower()}|{away_name.lower()}|{date_str}"
-        if key in seen_keys:
-            continue
-        seen_keys.add(key)
+        for item in items:
+            league = item.get("league") or {}
+            teams = item.get("teams") or {}
+            fixture = item.get("fixture") or {}
+            goals = item.get("goals") or {}
+            status = fixture.get("status") or {}
 
-        league_name, flag, br_channels = resolve_league_info(event, comp)
-        prev = previous_map.get(key) or {}
-        home_logo = (home_team.get("logo") or "").strip()
-        away_logo = (away_team.get("logo") or "").strip()
+            league_id = league.get("id")
+            if league_id not in BR_CHANNELS_BY_LEAGUE:
+                continue
 
-        matches_out.append({
-            "league": league_name,
-            "flag": flag,
-            "iso_date": iso_date,
-            "date": date_str,
-            "time": time_str,
-            "home": home_name,
-            "away": away_name,
-            "home_logo": home_logo,
-            "away_logo": away_logo,
-            "homeLogo": home_logo,
-            "awayLogo": away_logo,
-            "channels": sanitize_channels(prev.get("channels"), br_channels),
-        })
+            home = teams.get("home") or {}
+            away = teams.get("away") or {}
+            home_id = home.get("id")
+            away_id = away.get("id")
+
+            if home_id not in ALLOWED_TEAM_IDS and away_id not in ALLOWED_TEAM_IDS:
+                continue
+
+            fid = fixture.get("id")
+            if fid in seen_fids:
+                continue
+            seen_fids.add(fid)
+
+            dt = datetime.fromisoformat(str(fixture["date"]).replace("Z", "+00:00")).astimezone(BRT)
+            league_name, flag, channels = BR_CHANNELS_BY_LEAGUE[league_id]
+
+            entry = {
+                "league": league_name,
+                "flag": flag,
+                "leagueLogo": league.get("logo") or "",
+                "iso_date": dt.strftime("%Y-%m-%d"),
+                "date": dt.strftime("%d/%m"),
+                "time": dt.strftime("%H:%M"),
+                "home": (home.get("name") or "").strip(),
+                "away": (away.get("name") or "").strip(),
+                "home_logo": (home.get("logo") or "").strip(),
+                "away_logo": (away.get("logo") or "").strip(),
+                "homeLogo": (home.get("logo") or "").strip(),
+                "awayLogo": (away.get("logo") or "").strip(),
+                "channels": channels,
+            }
+
+            short_st = (status.get("short") or "").upper()
+            g_home, g_away = goals.get("home"), goals.get("away")
+            if g_home is not None and g_away is not None and short_st in {"1H", "HT", "2H", "ET", "P", "LIVE", "FT", "AET", "PEN"}:
+                entry["score"] = f"{g_home} - {g_away}"
+                if short_st in {"1H", "2H", "ET", "LIVE"} and status.get("elapsed"):
+                    entry["live_minute"] = f"{status['elapsed']}'"
+                elif short_st == "HT":
+                    entry["live_minute"] = "INT"
+                elif short_st in {"FT", "AET", "PEN"}:
+                    entry["live_minute"] = "FIM"
+
+            matches_out.append(entry)
 
     matches_out.sort(key=lambda m: (m["iso_date"], m["time"]))
 
-    if not matches_out and failed and current.get("matches"):
-        matches_out = [
-            {**m, "channels": sanitize_channels(m.get("channels"), ["Canal a confirmar"])}
-            for m in current["matches"]
-            if (is_tracked_team(str(m.get("home", ""))) or is_tracked_team(str(m.get("away", ""))))
-        ]
+    if not matches_out and current.get("matches"):
+        print("[INFO] Nenhum jogo retornado ou erro/limite; mantendo jogos.json anterior.")
+        return
 
     output = {
         "updated_at": updated_label,
@@ -312,7 +206,7 @@ def main() -> None:
         "matches": matches_out,
     }
     JOGOS_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] {len(matches_out)} jogos salvos (filtro exato por times + canais BR).")
+    print(f"[OK] jogos.json atualizado com {len(matches_out)} jogos (API-Football por ID).")
 
 
 if __name__ == "__main__":
