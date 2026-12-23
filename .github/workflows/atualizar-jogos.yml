@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Atualizar jogos.json via API-Football
+      - name: Atualizar jogos e emissoras via API-Football + Sporty
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: python scripts/atualizar_jogos.py
