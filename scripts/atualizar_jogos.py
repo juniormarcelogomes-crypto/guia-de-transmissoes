@@ -7,6 +7,9 @@ BRT = timezone(timedelta(hours=-3))
 now_brt = datetime.now(BRT)
 updated_label = now_brt.strftime("%d/%m/%Y %H:%M • Brasília")
 
+DAYS_AHEAD = 14  # hoje até +13 dias
+FILTER_BY_TOP_TEAMS = True
+
 LEAGUES = {
     "ita.1": ("Serie A Italiana", "🇮🇹"),
     "esp.1": ("LaLiga", "🇪🇸"),
@@ -151,6 +154,87 @@ def is_tracked_team(name: str) -> bool:
     return any(t in low for t in TOP_TEAMS)
 
 
+def build_matches(raw_events: list[tuple[str, str, str, dict]], previous_map: dict, apply_filter: bool) -> list[dict]:
+    matches_out = []
+    seen_keys = set()
+
+    for slug, league_name, flag, event in raw_events:
+        comps = event.get("competitions") or []
+        if not comps:
+            continue
+        competitors = comps[0].get("competitors") or []
+        if len(competitors) < 2:
+            continue
+
+        home_obj = next(
+            (c for c in competitors if c.get("homeAway") == "home"),
+            competitors[0],
+        )
+        away_obj = next(
+            (c for c in competitors if c.get("homeAway") == "away"),
+            competitors[1],
+        )
+
+        home_team = home_obj.get("team") or {}
+        away_team = away_obj.get("team") or {}
+
+        home_name = (home_team.get("displayName") or home_team.get("name") or "").strip()
+        away_name = (away_team.get("displayName") or away_team.get("name") or "").strip()
+        if not home_name or not away_name:
+            continue
+
+        if apply_filter and not (is_tracked_team(home_name) or is_tracked_team(away_name)):
+            continue
+
+        home_logo = (home_team.get("logo") or "").strip()
+        away_logo = (away_team.get("logo") or "").strip()
+
+        dt = parse_espn_date(str(event.get("date") or ""))
+        iso_date = dt.strftime("%Y-%m-%d") if dt else now_brt.strftime("%Y-%m-%d")
+        date_str = dt.strftime("%d/%m") if dt else now_brt.strftime("%d/%m")
+        time_str = dt.strftime("%H:%M") if dt else "--:--"
+
+        key = f"{home_name.lower()}|{away_name.lower()}|{date_str}"
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+
+        prev = previous_map.get(key) or {}
+        prev_channels = prev.get("channels")
+        if isinstance(prev_channels, list) and prev_channels:
+            channels = prev_channels
+        else:
+            channels = CHANNEL_HINTS.get(league_name, [])
+
+        entry = {
+            "league": league_name,
+            "flag": flag,
+            "iso_date": iso_date,
+            "date": date_str,
+            "time": time_str,
+            "home": home_name,
+            "away": away_name,
+            "home_logo": home_logo,
+            "away_logo": away_logo,
+            "homeLogo": home_logo,
+            "awayLogo": away_logo,
+            "channels": channels,
+        }
+
+        if isinstance(prev.get("note"), str) and prev["note"].strip():
+            entry["note"] = prev["note"].strip()
+
+        if prev.get("date") == date_str:
+            for field in ("youtubeLiveUrl", "youtubeChannelUrl", "youtubeBroadcaster"):
+                if prev.get(field):
+                    entry[field] = prev[field]
+
+        matches_out.append(entry)
+
+    matches_out.sort(key=lambda m: (m.get("iso_date", ""), m.get("time", "")))
+    return matches_out
+
+
 def main() -> None:
     current = load_current_json()
     previous_map = {}
@@ -167,96 +251,29 @@ def main() -> None:
 
     dates_to_fetch = [
         (now_brt + timedelta(days=offset)).strftime("%Y%m%d")
-        for offset in range(0, 4)  # hoje até +3 dias
+        for offset in range(0, DAYS_AHEAD)
     ]
 
-    matches_out = []
-    seen_keys = set()
+    raw_events: list[tuple[str, str, str, dict]] = []
     failed = False
 
     for slug, (league_name, flag) in LEAGUES.items():
+        league_count = 0
         for date_espn in dates_to_fetch:
             events = fetch_league_events(slug, date_espn)
             if events is None:
                 failed = True
                 continue
-
+            league_count += len(events)
             for event in events:
-                comps = event.get("competitions") or []
-                if not comps:
-                    continue
-                competitors = comps[0].get("competitors") or []
-                if len(competitors) < 2:
-                    continue
+                raw_events.append((slug, league_name, flag, event))
+        print(f"[INFO] {slug}: {league_count} eventos brutos em {DAYS_AHEAD} dias.")
 
-                home_obj = next(
-                    (c for c in competitors if c.get("homeAway") == "home"),
-                    competitors[0],
-                )
-                away_obj = next(
-                    (c for c in competitors if c.get("homeAway") == "away"),
-                    competitors[1],
-                )
+    matches_out = build_matches(raw_events, previous_map, apply_filter=FILTER_BY_TOP_TEAMS)
 
-                home_team = home_obj.get("team") or {}
-                away_team = away_obj.get("team") or {}
-
-                home_name = (home_team.get("displayName") or home_team.get("name") or "").strip()
-                away_name = (away_team.get("displayName") or away_team.get("name") or "").strip()
-                if not home_name or not away_name:
-                    continue
-
-                # Filtra apenas os principais times (Brasil, Europa e Arábia)
-                if not (is_tracked_team(home_name) or is_tracked_team(away_name)):
-                    continue
-
-                home_logo = (home_team.get("logo") or "").strip()
-                away_logo = (away_team.get("logo") or "").strip()
-
-                dt = parse_espn_date(str(event.get("date") or ""))
-                iso_date = dt.strftime("%Y-%m-%d") if dt else now_brt.strftime("%Y-%m-%d")
-                date_str = dt.strftime("%d/%m") if dt else now_brt.strftime("%d/%m")
-                time_str = dt.strftime("%H:%M") if dt else "--:--"
-
-                key = f"{home_name.lower()}|{away_name.lower()}|{date_str}"
-                if key in seen_keys:
-                    continue
-                seen_keys.add(key)
-
-                prev = previous_map.get(key) or {}
-                prev_channels = prev.get("channels")
-                if isinstance(prev_channels, list) and prev_channels:
-                    channels = prev_channels
-                else:
-                    channels = CHANNEL_HINTS.get(league_name, [])
-
-                entry = {
-                    "league": league_name,
-                    "flag": flag,
-                    "iso_date": iso_date,
-                    "date": date_str,
-                    "time": time_str,
-                    "home": home_name,
-                    "away": away_name,
-                    "home_logo": home_logo,
-                    "away_logo": away_logo,
-                    "homeLogo": home_logo,
-                    "awayLogo": away_logo,
-                    "channels": channels,
-                }
-
-                if isinstance(prev.get("note"), str) and prev["note"].strip():
-                    entry["note"] = prev["note"].strip()
-
-                if prev.get("date") == date_str:
-                    for field in ("youtubeLiveUrl", "youtubeChannelUrl", "youtubeBroadcaster"):
-                        if prev.get(field):
-                            entry[field] = prev[field]
-
-                matches_out.append(entry)
-
-    # Ordena cronologicamente por data ISO e horário
-    matches_out.sort(key=lambda m: (m.get("iso_date", ""), m.get("time", "")))
+    if not matches_out and FILTER_BY_TOP_TEAMS and raw_events:
+        print("[INFO] Filtro TOP_TEAMS retornou 0 jogos; liberando todos os jogos das ligas.")
+        matches_out = build_matches(raw_events, previous_map, apply_filter=False)
 
     if not matches_out:
         if current.get("matches"):
