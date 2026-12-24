@@ -2,12 +2,7 @@ name: Atualizar Jogos
 
 on:
   schedule:
-    - cron: "0 10 * * *"
-    - cron: "0 22 * * *"
-  push:
-    branches: [main]
-    paths-ignore:
-      - "jogos.json"
+    - cron: "17 7,14,21 * * *"   # 04:17, 11:17 e 18:17 de Brasília
   workflow_dispatch: {}
 
 permissions:
@@ -15,35 +10,25 @@ permissions:
 
 concurrency:
   group: atualizar-jogos
-  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Atualizar jogos e emissoras via API-Football + Sporty
+      - name: Atualizar jogos
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
         run: python scripts/atualizar_jogos.py
-
-      - name: Commit se mudou
+      - name: Salvar jogos.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase --autostash origin main || true
-          rm -f atualizar_jogos.py
-          git rm -f --ignore-unmatch atualizar_jogos.py
-          git add -A jogos.json
-          if git diff --cached --quiet && [ -z "$(git ls-files --deleted atualizar_jogos.py)" ]; then
-            echo "Nenhuma alteração em jogos.json." >> "$GITHUB_STEP_SUMMARY"
-          else
-            git commit -m "chore: atualiza jogos.json (API-Football v10)"
-            git push
-            echo "jogos.json atualizado e enviado para main." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          git add jogos.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: atualiza jogos.json"
+          git pull --rebase origin main
+          git push
