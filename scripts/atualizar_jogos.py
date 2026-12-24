@@ -1,202 +1,186 @@
-import json
-import os
-import urllib.error
-import urllib.request
+"""Gera o jogos.json. API-Football (chave deste guia) + agenda pública da Sporty.live."""
+import json, os, re, unicodedata, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BRT = timezone(timedelta(hours=-3))
-now_brt = datetime.now(BRT)
-updated_label = now_brt.strftime("%d/%m/%Y %H:%M • Brasília")
-
-# Mantém uma janela de sete dias. São até 7 chamadas por execução; com duas
-# execuções diárias, o consumo normal fica em até 14 chamadas/dia.
-DAYS_AHEAD = 7
-JOGOS_PATH = Path(__file__).resolve().parents[1] / "jogos.json"
+AGORA = datetime.now(BRT)
+RAIZ = Path(__file__).resolve().parents[1]
+SAIDA = RAIZ / "jogos.json"
 API_KEY = os.environ.get("FOOTBALL_API_KEY", "").strip()
-BASE_URL = "https://v3.football.api-sports.io"
+DIAS_AGENDA = 30
+MEDIA = "https://media.api-sports.io/football"
 
-# IDs de equipes principais (primeiros times masculinos) na API-Football.
-# A lista é deliberadamente explícita para não trazer todas as partidas do mundo.
-ALLOWED_TEAM_IDS = {
-    # Brasil
-    127, 121, 120, 124, 133, 126, 131, 128, 1062, 135, 130, 119, 134, 118, 154,
-    # Inglaterra
-    42, 49, 40, 50, 33, 47,
-    # Espanha
-    541, 529, 530,
-    # Itália
-    505, 489, 496, 492, 497,
-    # Alemanha
-    157, 165, 168,
-    # França: somente PSG e Monaco
-    85, 91,
-    # Arábia Saudita: somente os três clubes solicitados
-    2932, 2939, 2938,
-    # Turquia
-    645, 611, 549,
-}
+# id API-Football -> nomes aceitos (normalizados). Para incluir um clube, some uma linha.
+BRASIL = {127: ["flamengo"], 121: ["palmeiras"], 131: ["corinthians"], 126: ["sao paulo"], 128: ["santos"],
+          124: ["fluminense"], 120: ["botafogo"], 133: ["vasco", "vasco da gama"], 130: ["gremio"],
+          119: ["internacional"], 135: ["cruzeiro"], 1062: ["atletico mineiro", "atletico mg"]}
+EUROPA = {42: ["arsenal"], 49: ["chelsea"], 40: ["liverpool"], 50: ["manchester city"], 33: ["manchester united"],
+          47: ["tottenham", "tottenham hotspur"], 541: ["real madrid"], 529: ["barcelona"],
+          530: ["atletico madrid", "atletico de madrid"], 496: ["juventus"], 489: ["ac milan", "milan"],
+          505: ["inter", "inter milan", "internazionale"], 492: ["napoli", "ssc napoli"], 497: ["roma", "as roma"],
+          157: ["bayern munich", "bayern munchen", "bayern"], 165: ["borussia dortmund"],
+          168: ["bayer leverkusen", "bayer 04 leverkusen"], 85: ["psg", "paris saint germain"],
+          91: ["monaco", "as monaco"]}
+TIMES = {**BRASIL, **EUROPA}
 
-EXCLUDED_COMPETITION_TERMS = (
-    "women", "woman", "feminine", "feminino", "feminina",
-    "u19", "u-19", "u20", "u-20", "u21", "u-21", "u23", "u-23",
-    "youth", "junior", "reserve", "reserves", "academy",
-)
+# nome na Sporty (normalizado) -> (nome exibido, id do campeonato na API-Football)
+LIGAS = {"premier league": ("Premier League", 39), "fa cup": ("FA Cup", 45), "efl cup": ("Copa da Liga Inglesa", 48),
+         "fa community shield": ("Supercopa da Inglaterra", 528), "laliga": ("La Liga", 140),
+         "copa del rey": ("Copa do Rei", 143), "supercopa de espana": ("Supercopa da Espanha", 556),
+         "spanish super cup": ("Supercopa da Espanha", 556), "serie a": ("Serie A (Itália)", 135),
+         "coppa italia": ("Copa da Itália", 137), "supercoppa italiana": ("Supercopa da Itália", 547),
+         "italian super cup": ("Supercopa da Itália", 547), "bundesliga": ("Bundesliga", 78),
+         "dfb pokal": ("Copa da Alemanha", 81), "german super cup": ("Supercopa da Alemanha", 529),
+         "ligue 1": ("Ligue 1", 61), "coupe de france": ("Copa da França", 66),
+         "trophee des champions": ("Supercopa da França", 526), "champions league": ("Champions League", 2),
+         "uefa champions league": ("Champions League", 2), "europa league": ("Europa League", 3),
+         "uefa conference league": ("Conference League", 848), "uefa super cup": ("Supercopa da UEFA", 531),
+         "fifa club world cup": ("Mundial de Clubes", 15), "fifa intercontinental cup": ("Copa Intercontinental", 1168),
+         "club friendlies": ("Amistoso", 667), "international friendlies": ("Amistoso", 667)}
 
-COUNTRY_FLAGS = {
-    "Brazil": "🇧🇷", "England": "🏴", "Spain": "🇪🇸", "Italy": "🇮🇹",
-    "Germany": "🇩🇪", "France": "🇫🇷", "Saudi-Arabia": "🇸🇦",
-    "Saudi Arabia": "🇸🇦", "Turkey": "🇹🇷", "Europe": "🇪🇺",
-    "World": "🌍", "South-America": "🌎", "South America": "🌎",
-}
-
-LIVE_STATUSES = {"1H", "HT", "2H", "ET", "P", "LIVE", "INT", "BT"}
-FINISHED_STATUSES = {"FT", "AET", "PEN", "AWD", "WO"}
+# Só aceita canais esportivos conhecidos: o feed às vezes traz canais sem sentido (ex.: TCM).
+CANAIS = re.compile(r"espn|sportv|premiere|globo|caz[eé]|record|band|sbt|tnt|hbo|^max|disney|prime|paramount|goat|ge ?tv|x ?sports|youtube|dazn|apple|^space", re.I)
+BASE_FEM = re.compile(r"women|femin|\bu-?(15|17|19|20|21|23)\b|youth|junior|\bsub-?\d\d|\bW$", re.I)
 
 
-def api_get(path: str):
-    if not API_KEY:
-        raise RuntimeError("FOOTBALL_API_KEY não configurada nos Secrets do repositório.")
-    req = urllib.request.Request(
-        f"{BASE_URL}{path}",
-        headers={"x-apisports-key": API_KEY, "Accept": "application/json", "User-Agent": "GuiaDeTransmissoes/2.0"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")[:500]
-        raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
-    errors = payload.get("errors")
-    if errors:
-        raise RuntimeError(f"API-Football retornou erro: {errors}")
-    return payload.get("response") or []
+def norm(nome):
+    v = unicodedata.normalize("NFKD", str(nome or "")).encode("ascii", "ignore").decode().lower()
+    v = re.sub(r"[^a-z0-9]+", " ", v.replace("&", " and "))
+    return " ".join(p for p in v.split() if p not in {"fc", "cf", "sc", "afc"})
 
 
-def load_current_json():
-    if not JOGOS_PATH.exists():
-        return {"pinned_matches": [], "matches": []}
-    try:
-        data = json.loads(JOGOS_PATH.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {"pinned_matches": [], "matches": []}
-    except (OSError, json.JSONDecodeError):
-        return {"pinned_matches": [], "matches": []}
+IDS = {alias: i for i, nomes in TIMES.items() for alias in nomes}
+ESCUDOS = {norm(n): u for n, u in json.loads((RAIZ / "scripts/escudos.json").read_text(encoding="utf-8")).items()}
 
 
-def is_excluded_competition(name: str) -> bool:
-    normalized = (name or "").casefold()
-    return any(term in normalized for term in EXCLUDED_COMPETITION_TERMS)
+def chave(nome):
+    n = norm(nome)
+    return IDS.get(n, n)
 
 
-def make_match(item):
-    fixture = item.get("fixture") or {}
-    league = item.get("league") or {}
-    teams = item.get("teams") or {}
-    goals = item.get("goals") or {}
-    status = fixture.get("status") or {}
-    home = teams.get("home") or {}
-    away = teams.get("away") or {}
+def escudo(nome):
+    i = IDS.get(norm(nome))
+    if i:
+        return f"{MEDIA}/teams/{i}.png"
+    n = norm(nome)
+    return ESCUDOS.get(n) or next((u for k, u in ESCUDOS.items() if len(n) > 4 and (n in k or k in n)), "")
 
-    fixture_date = fixture.get("date")
-    if not fixture_date:
-        return None
-    dt = datetime.fromisoformat(str(fixture_date).replace("Z", "+00:00")).astimezone(BRT)
-    league_name = (league.get("name") or "Competição").strip()
-    country = (league.get("country") or "").strip()
-    short_status = (status.get("short") or "NS").upper()
 
-    entry = {
-        "fixture_id": fixture.get("id"),
-        "league_id": league.get("id"),
-        "league": league_name,
-        "country": country,
-        "flag": COUNTRY_FLAGS.get(country, "⚽"),
-        "leagueLogo": league.get("logo") or "",
-        "iso_date": dt.strftime("%Y-%m-%d"),
-        "date": dt.strftime("%d/%m"),
-        "time": dt.strftime("%H:%M"),
-        "home_id": home.get("id"),
-        "away_id": away.get("id"),
-        "home": (home.get("name") or "").strip(),
-        "away": (away.get("name") or "").strip(),
-        "home_logo": (home.get("logo") or "").strip(),
-        "away_logo": (away.get("logo") or "").strip(),
-        "homeLogo": (home.get("logo") or "").strip(),
-        "awayLogo": (away.get("logo") or "").strip(),
-        "status_short": short_status,
-        "status_long": status.get("long") or "",
-        "elapsed": status.get("elapsed"),
-        # API-Football não fornece emissora/transmissão no endpoint de fixtures.
-        # Não inventar canais: a interface exibirá transmissão não confirmada.
-        "channels": [],
-        "broadcast_status": "unconfirmed",
-    }
+def baixar(url, headers=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "GuiaDeTransmissoes/3.0", **(headers or {})})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
 
-    gh, ga = goals.get("home"), goals.get("away")
-    if gh is not None and ga is not None and short_status != "NS":
-        entry["score"] = f"{gh} - {ga}"
-    if short_status in LIVE_STATUSES and status.get("elapsed") is not None:
-        entry["live_minute"] = f"{status['elapsed']}'"
-    elif short_status == "HT":
-        entry["live_minute"] = "Intervalo"
-    elif short_status in FINISHED_STATUSES:
-        entry["live_minute"] = "FIM"
-    elif short_status == "PST":
-        entry["status_label"] = "Adiado"
-    elif short_status == "CANC":
-        entry["status_label"] = "Cancelado"
-    return entry
+
+def jogo(dt, casa, fora, liga, liga_id, logo_casa, logo_fora, origem, **extra):
+    return {"iso_date": dt.strftime("%Y-%m-%d"), "date": dt.strftime("%d/%m"), "time": dt.strftime("%H:%M"),
+            "kickoff_utc": dt.astimezone(timezone.utc).isoformat(), "home": casa, "away": fora,
+            "league": liga, "league_id": liga_id, "leagueLogo": f"{MEDIA}/leagues/{liga_id}.png" if liga_id else "",
+            "homeLogo": logo_casa, "awayLogo": logo_fora, "channels": [], "source": origem, "status_short": "NS", **extra}
+
+
+def da_api(dia):
+    """1 requisição. O plano gratuito só libera datas de ontem a amanhã."""
+    d = baixar(f"https://v3.football.api-sports.io/fixtures?date={dia}&timezone=America/Sao_Paulo",
+               {"x-apisports-key": API_KEY})
+    if d.get("errors"):
+        raise RuntimeError(d["errors"])
+    saida = []
+    for x in d.get("response", []):
+        casa, fora, liga, fx = x["teams"]["home"], x["teams"]["away"], x["league"], x["fixture"]
+        if not ({casa["id"], fora["id"]} & TIMES.keys()):
+            continue
+        if any(BASE_FEM.search(t or "") for t in (liga["name"], casa["name"], fora["name"])):
+            continue
+        st = fx["status"]["short"]
+        extra = {"fixture_id": fx["id"], "status_short": st}
+        gols = x.get("goals") or {}
+        if gols.get("home") is not None:
+            extra["score"] = f"{gols['home']} - {gols['away']}"
+        if st in {"1H", "2H", "ET"}:
+            extra["live_minute"] = f"{fx['status']['elapsed']}'"
+        nome_liga = liga["name"]
+        if liga["id"] == 135:
+            nome_liga = "Serie A (Itália)"
+        elif liga["id"] == 71:
+            nome_liga = "Brasileirão Série A"
+        saida.append(jogo(datetime.fromisoformat(fx["date"]).astimezone(BRT), casa["name"], fora["name"],
+                          nome_liga, liga["id"], casa["logo"], fora["logo"], "api", **extra))
+    return saida
+
+
+def da_sporty(feed):
+    jogos, ignoradas = [], set()
+    for f in feed["fixtures"]:
+        if "football" not in f.get("sport", "").lower() or "american" in f.get("sport", "").lower():
+            continue
+        partes = re.split(r"\s+vs\.?\s+", f.get("name", ""), maxsplit=1)
+        if len(partes) != 2 or BASE_FEM.search(f["name"] + " " + f.get("competition", "")):
+            continue
+        if not any(IDS.get(norm(p)) in EUROPA for p in partes):
+            continue
+        liga = LIGAS.get(norm(f.get("competition")))
+        if not liga:
+            ignoradas.add(f.get("competition"))
+            continue
+        dt = datetime.fromisoformat(f["start_utc"].replace("Z", "+00:00")).astimezone(BRT)
+        if not AGORA - timedelta(hours=3) <= dt <= AGORA + timedelta(days=DIAS_AGENDA):
+            continue
+        canais = (f.get("channels_by_market") or {}).get("BR") or []
+        jogos.append(jogo(dt, *partes, *liga, escudo(partes[0]), escudo(partes[1]), "sporty",
+                          channels=[c for c in canais if CANAIS.search(c)], broadcast_url=f.get("app_url", "")))
+    if ignoradas:
+        print(f"::warning::Competições da Sporty não mapeadas: {sorted(ignoradas)}")
+    return jogos
+
+
+def mesmo_jogo(a, b):
+    delta = datetime.fromisoformat(a["kickoff_utc"]) - datetime.fromisoformat(b["kickoff_utc"])
+    return abs(delta) <= timedelta(hours=3) and {chave(a["home"]), chave(a["away"])} == {chave(b["home"]), chave(b["away"])}
 
 
 def main():
-    current = load_current_json()
-    matches_by_id = {}
-    successful_days = 0
-    failed_days = 0
+    try:
+        antigos = [m for m in json.loads(SAIDA.read_text(encoding="utf-8"))["matches"] if "source" in m]
+    except (OSError, ValueError, KeyError):
+        antigos = []
+    hoje = AGORA.strftime("%Y-%m-%d")
+    jogos, erros, ok = [], [], 0
 
-    for offset in range(DAYS_AHEAD):
-        day = (now_brt + timedelta(days=offset)).strftime("%Y-%m-%d")
+    for dia in (hoje, (AGORA + timedelta(days=1)).strftime("%Y-%m-%d")):
         try:
-            items = api_get(f"/fixtures?date={day}&timezone=America/Sao_Paulo")
-            successful_days += 1
-            print(f"[INFO] {day}: {len(items)} partidas recebidas.")
-        except Exception as exc:
-            failed_days += 1
-            print(f"[WARN] Falha ao consultar {day}: {exc}")
-            continue
+            if not API_KEY:
+                raise RuntimeError("Secret FOOTBALL_API_KEY não configurado")
+            jogos += da_api(dia)
+            ok += 1
+        except Exception as e:
+            erros.append(f"API-Football {dia}: {e}")
+            jogos += [m for m in antigos if m["source"] == "api" and m["iso_date"] == dia]
 
-        for item in items:
-            league = item.get("league") or {}
-            if is_excluded_competition(league.get("name", "")):
-                continue
-            teams = item.get("teams") or {}
-            home = teams.get("home") or {}
-            away = teams.get("away") or {}
-            if home.get("id") not in ALLOWED_TEAM_IDS and away.get("id") not in ALLOWED_TEAM_IDS:
-                continue
-            match = make_match(item)
-            if match and match.get("fixture_id"):
-                matches_by_id[match["fixture_id"]] = match
+    try:
+        sporty = da_sporty(baixar("https://sporty.live/watch/schedule.json"))
+        ok += 1
+    except Exception as e:
+        erros.append(f"Sporty: {e}")
+        sporty = [m for m in antigos if m["source"] == "sporty" and m["iso_date"] >= hoje]
 
-    # Se todas as consultas falharem, não sobrescreve o último JSON válido.
-    if successful_days == 0:
-        print("[ERRO] Nenhum dia consultado com sucesso; mantendo jogos.json anterior.")
-        raise SystemExit(1)
+    for s in sporty:
+        igual = next((m for m in jogos if mesmo_jogo(m, s)), None)
+        if igual is None:
+            jogos.append(s)
+        elif s["channels"]:
+            igual["channels"], igual["broadcast_url"] = s["channels"], s.get("broadcast_url", "")
 
-    matches_out = sorted(matches_by_id.values(), key=lambda m: (m["iso_date"], m["time"], m["league"]))
-    pinned = [m for m in matches_out if "flamengo" in (m["home"] + " " + m["away"]).casefold()]
-    output = {
-        "updated_at": updated_label,
-        "timezone": "America/Sao_Paulo",
-        "window_days": DAYS_AHEAD,
-        "successful_days": successful_days,
-        "failed_days": failed_days,
-        "pinned_matches": pinned,
-        "matches": matches_out,
-    }
-    JOGOS_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[OK] {len(matches_out)} partidas selecionadas; {len(pinned)} do Flamengo.")
-    print("[INFO] Transmissões não são fornecidas pelo endpoint consultado; nenhuma emissora foi inventada.")
+    for e in erros:
+        print(f"::warning::{e}")
+    if not ok:
+        raise SystemExit("Nenhuma fonte respondeu; jogos.json anterior mantido.")
+
+    jogos.sort(key=lambda m: (m["kickoff_utc"], m["league"]))
+    SAIDA.write_text(json.dumps({"updated_at": AGORA.strftime("%d/%m/%Y %H:%M • Brasília"), "errors": erros,
+                                 "pinned_matches": [], "matches": jogos}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(jogos)} jogos gravados.")
 
 
 if __name__ == "__main__":
