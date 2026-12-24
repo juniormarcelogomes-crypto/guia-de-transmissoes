@@ -1,5 +1,5 @@
 {
- "updated_at": "24/12/2026 11:24 • Brasília",
+ "updated_at": "24/12/2026 18:50 • Brasília",
  "errors": [
   "API-Football 2026-12-24: Secret FOOTBALL_API_KEY não configurado",
   "API-Football 2026-12-25: Secret FOOTBALL_API_KEY não configurado"
@@ -35,7 +35,9 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Hull%20City.png",
    "awayLogo": "https://media.api-sports.io/football/teams/40.png",
-   "channels": [],
+   "channels": [
+    "ESPN"
+   ],
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/35537?utm_source=ai_json"
@@ -52,7 +54,9 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Newcastle%20United.png",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
-   "channels": [],
+   "channels": [
+    "ESPN"
+   ],
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/35532?utm_source=ai_json"
@@ -1624,6 +1628,125 @@
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/38651?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-23",
+   "date": "23/01",
+   "time": "11:30",
+   "kickoff_utc": "2027-01-23T14:30:00+00:00",
+   "home": "Stuttgart",
+   "away": "Bayern Munich",
+   "league": "Bundesliga",
+   "league_id": 78,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/VfB%20Stuttgart.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/157.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38599?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-23",
+   "date": "23/01",
+   "time": "14:00",
+   "kickoff_utc": "2027-01-23T17:00:00+00:00",
+   "home": "Inter Milan",
+   "away": "Venezia",
+   "league": "Serie A (Itália)",
+   "league_id": 135,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/505.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Venezia%20FC.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38079?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-23",
+   "date": "23/01",
+   "time": "14:30",
+   "kickoff_utc": "2027-01-23T17:30:00+00:00",
+   "home": "Hamburg",
+   "away": "Borussia Dortmund",
+   "league": "Bundesliga",
+   "league_id": 78,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/Hamburger%20SV.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/165.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38601?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-23",
+   "date": "23/01",
+   "time": "14:30",
+   "kickoff_utc": "2027-01-23T17:30:00+00:00",
+   "home": "Arsenal",
+   "away": "Newcastle United",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/42.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Newcastle%20United.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/35584?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-23",
+   "date": "23/01",
+   "time": "16:45",
+   "kickoff_utc": "2027-01-23T19:45:00+00:00",
+   "home": "Paris Saint-Germain",
+   "away": "Auxerre",
+   "league": "Ligue 1",
+   "league_id": 61,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/61.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/85.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/France%20-%20Ligue%201/AJ%20Auxerre.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38653?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-23",
+   "date": "23/01",
+   "time": "16:45",
+   "kickoff_utc": "2027-01-23T19:45:00+00:00",
+   "home": "Roma",
+   "away": "Udinese",
+   "league": "Serie A (Itália)",
+   "league_id": 135,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/497.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Udinese%20Calcio.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38083?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-23",
+   "date": "23/01",
+   "time": "17:00",
+   "kickoff_utc": "2027-01-23T20:00:00+00:00",
+   "home": "Brighton and Hove Albion",
+   "away": "Manchester City",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Brighton%20%26%20Hove%20Albion.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/50.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/35586?utm_source=ai_json"
   }
  ]
 }
