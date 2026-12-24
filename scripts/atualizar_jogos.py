@@ -22,7 +22,13 @@ EUROPA = {42: ["arsenal"], 49: ["chelsea"], 40: ["liverpool"], 50: ["manchester 
           157: ["bayern munich", "bayern munchen", "bayern"], 165: ["borussia dortmund"],
           168: ["bayer leverkusen", "bayer 04 leverkusen"], 85: ["psg", "paris saint germain"],
           91: ["monaco", "as monaco"]}
+# nomes em português usados pela fonte de canais
+for i, nomes in {157: ["bayern de munique"], 505: ["inter de milao"], 530: ["atletico de madri"],
+                 492: ["napoles"], 85: ["paris saint germain"]}.items():
+    if i in EUROPA:
+        EUROPA[i] += [n.lower() for n in nomes]
 TIMES = {**BRASIL, **EUROPA}
+CANAIS_HOJE = "https://raw.githubusercontent.com/sants2tech/sants-jogos-do-dia/main/data/jogos-hoje.json"
 
 # nome na Sporty (normalizado) -> (nome exibido, id do campeonato na API-Football)
 LIGAS = {"premier league": ("Premier League", 39), "fa cup": ("FA Cup", 45), "efl cup": ("Copa da Liga Inglesa", 48),
@@ -140,6 +146,26 @@ def mesmo_jogo(a, b):
     return abs(delta) <= timedelta(hours=3) and {chave(a["home"]), chave(a["away"])} == {chave(b["home"]), chave(b["away"])}
 
 
+def canais_do_dia(jogos, dados):
+    """Completa a emissora dos jogos de hoje (um clube acompanhado + horário até 30 min de diferença)."""
+    total = 0
+    for x in dados.get("jogos", []):
+        if BASE_FEM.search(f"{x.get('titulo', '')} {x.get('categoria', '')} {x.get('competicao', '')}"):
+            continue
+        ids = {IDS.get(norm(x.get(k))) for k in ("mandante", "visitante")} - {None}
+        nomes = [re.sub(r"^\s*transmiss[aã]o:\s*", "", c.get("nome", ""), flags=re.I) for c in x.get("canais", [])]
+        nomes = [n for n in nomes if CANAIS.search(n)]
+        if not ids or not nomes:
+            continue
+        inicio = datetime.fromisoformat(x["inicio_iso"])
+        for m in jogos:
+            perto = abs(datetime.fromisoformat(m["kickoff_utc"]) - inicio) <= timedelta(minutes=30)
+            if perto and ids & {IDS.get(norm(m["home"])), IDS.get(norm(m["away"]))}:
+                m["channels"] = list(dict.fromkeys(m["channels"] + nomes))
+                total += 1
+    return total
+
+
 def main():
     try:
         antigos = [m for m in json.loads(SAIDA.read_text(encoding="utf-8"))["matches"] if "source" in m]
@@ -171,6 +197,11 @@ def main():
             jogos.append(s)
         elif s["channels"]:
             igual["channels"], igual["broadcast_url"] = s["channels"], s.get("broadcast_url", "")
+
+    try:
+        print(f"Canais do dia aplicados em {canais_do_dia(jogos, baixar(CANAIS_HOJE))} jogos.")
+    except Exception as e:
+        erros.append(f"Canais do dia: {e}")
 
     for e in erros:
         print(f"::warning::{e}")
