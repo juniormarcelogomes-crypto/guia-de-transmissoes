@@ -8,6 +8,7 @@ AGORA = datetime.now(BRT)
 RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / "jogos.json"
 API_KEY = os.environ.get("FOOTBALL_API_KEY", "").strip()
+CLAUDE_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
 DIAS_AGENDA = 30
 MEDIA = "https://media.api-sports.io/football"
 
@@ -45,8 +46,53 @@ LIGAS = {"premier league": ("Premier League", 39), "fa cup": ("FA Cup", 45), "ef
          "fifa club world cup": ("Mundial de Clubes", 15), "fifa intercontinental cup": ("Copa Intercontinental", 1168),
          "club friendlies": ("Amistoso", 667), "international friendlies": ("Amistoso", 667)}
 
-# Só aceita canais esportivos conhecidos: o feed às vezes traz canais sem sentido (ex.: TCM).
-CANAIS = re.compile(r"espn|sportv|premiere|globo|caz[eé]|record|band|sbt|tnt|hbo|^max|disney|prime|paramount|goat|ge ?tv|x ?sports|youtube|dazn|apple|^space", re.I)
+# Lista fechada: só emissoras e plataformas que transmitem no Brasil. (padrão, nome exibido)
+EMISSORAS = [(r"(tv )?globo", "Globo"), (r"sportv( ?[234])?", "SporTV"), (r"premiere( ?\d| fc)?", "Premiere"),
+             (r"ge ?tv", "GE TV"), (r"(tv )?record( ?tv)?", "Record"), (r"band", "Band"), (r"band ?sports", "BandSports"),
+             (r"sbt", "SBT"), (r"rede ?tv!?", "RedeTV!"), (r"tv brasil", "TV Brasil"), (r"caz[eé] ?tv", "CazéTV"),
+             (r"sporty ?net\+?( ?\d)?", "SportyNet"), (r"(canal )?goat( tv)?", "Canal GOAT"), (r"x ?sports", "Xsports"),
+             (r"n ?sports", "N Sports"), (r"jovem pan( esportes)?", "Jovem Pan"), (r"globoplay", "Globoplay"), (r"rom[aá]rio ?tv", "Romário TV"), (r"espn( ?[2-6])?", "ESPN"),
+             (r"disney ?(\+|plus)( premium)?", "Disney+"), (r"tnt( sports)?", "TNT Sports"), (r"space", "Space"),
+             (r"(hbo )?max", "HBO Max"), (r"(amazon )?prime( video)?", "Prime Video"), (r"paramount ?(\+|plus)", "Paramount+")]
+
+# Quem tem direitos no Brasil, por id de campeonato (temporada 2026/27). REVISAR a cada temporada.
+DIREITOS_BR = {39: ["ESPN", "Disney+", "CazéTV"], 140: ["CazéTV"], 135: ["ESPN", "Disney+", "CazéTV", "SportyNet"],
+               78: ["SporTV", "CazéTV", "Canal GOAT", "Xsports"], 61: ["CazéTV", "Xsports"],
+               2: ["TNT Sports", "HBO Max", "SBT", "Space"], 3: ["CazéTV"], 848: ["CazéTV"],
+               45: ["ESPN", "Disney+"], 48: ["ESPN", "Disney+"], 143: ["ESPN", "Disney+"], 81: ["ESPN", "Disney+"],
+               137: ["SportyNet"],
+               71: ["Globo", "GE TV", "SporTV", "Premiere", "Record", "CazéTV", "Prime Video"],
+               73: ["Globo", "GE TV", "SporTV", "Premiere", "Prime Video"],
+               13: ["Globo", "GE TV", "SporTV", "ESPN", "Disney+", "Paramount+"]}
+
+
+def canal_br(nome):
+    """Devolve o nome padronizado se for emissora brasileira; senão, None."""
+    n = re.sub(r"^\s*transmiss[aã]o:\s*|\s*\((brazil|brasil|youtube)\)|\s+(brasil|brazil|(no )?youtube)\s*$", "",
+               str(nome or ""), flags=re.I).strip()
+    n = re.sub(r"^youtube(?:\s*[(:/-]\s*|\s+)(.+?)\)?$", r"\1", n, flags=re.I)
+    for padrao, exibido in EMISSORAS:
+        if re.fullmatch(padrao, n, re.I):
+            numero = re.search(r" ?([2-6])$", n)  # mantém ESPN 4, SporTV 3 etc.
+            return f"{exibido} {numero[1]}" if numero and exibido in ("ESPN", "SporTV", "Premiere") else exibido
+    return None
+
+
+def canais_br(nomes):
+    return list(dict.fromkeys(c for c in map(canal_br, nomes) if c))
+
+
+def completar_canais(jogos):
+    """Sem canal confirmado para o jogo: mostra os detentores do campeonato, marcados como prováveis."""
+    for m in jogos:
+        if m.get("channels_status") == "provavel":
+            m["channels"] = []
+        m["channels"] = canais_br(m["channels"])
+        m["channels_status"] = "confirmado" if m["channels"] else "indefinido"
+        if not m["channels"] and m.get("league_id") in DIREITOS_BR:
+            m["channels"], m["channels_status"] = list(DIREITOS_BR[m["league_id"]]), "provavel"
+
+
 BASE_FEM = re.compile(r"women|femin|\bu-?(15|17|19|20|21|23)\b|youth|junior|\bsub-?\d\d|\bW$", re.I)
 
 
@@ -117,7 +163,7 @@ def da_api(dia):
 
 
 def da_sporty(feed):
-    jogos, ignoradas = [], set()
+    jogos = []
     for f in feed["fixtures"]:
         if "football" not in f.get("sport", "").lower() or "american" in f.get("sport", "").lower():
             continue
@@ -126,18 +172,13 @@ def da_sporty(feed):
             continue
         if not any(IDS.get(norm(p)) in EUROPA for p in partes):
             continue
-        liga = LIGAS.get(norm(f.get("competition")))
-        if not liga:
-            ignoradas.add(f.get("competition"))
-            continue
+        liga = LIGAS.get(norm(f.get("competition"))) or (f.get("competition") or "Futebol", 0)
         dt = datetime.fromisoformat(f["start_utc"].replace("Z", "+00:00")).astimezone(BRT)
         if not AGORA - timedelta(hours=3) <= dt <= AGORA + timedelta(days=DIAS_AGENDA):
             continue
         canais = (f.get("channels_by_market") or {}).get("BR") or []
         jogos.append(jogo(dt, *partes, *liga, escudo(partes[0]), escudo(partes[1]), "sporty",
-                          channels=[c for c in canais if CANAIS.search(c)], broadcast_url=f.get("app_url", "")))
-    if ignoradas:
-        print(f"::warning::Competições da Sporty não mapeadas: {sorted(ignoradas)}")
+                          channels=canais_br(canais), broadcast_url=f.get("app_url", "")))
     return jogos
 
 
@@ -153,8 +194,7 @@ def canais_do_dia(jogos, dados):
         if BASE_FEM.search(f"{x.get('titulo', '')} {x.get('categoria', '')} {x.get('competicao', '')}"):
             continue
         ids = {IDS.get(norm(x.get(k))) for k in ("mandante", "visitante")} - {None}
-        nomes = [re.sub(r"^\s*transmiss[aã]o:\s*", "", c.get("nome", ""), flags=re.I) for c in x.get("canais", [])]
-        nomes = [n for n in nomes if CANAIS.search(n)]
+        nomes = canais_br(c.get("nome", "") for c in x.get("canais", []))
         if not ids or not nomes:
             continue
         inicio = datetime.fromisoformat(x["inicio_iso"])
@@ -164,6 +204,92 @@ def canais_do_dia(jogos, dados):
                 m["channels"] = list(dict.fromkeys(m["channels"] + nomes))
                 total += 1
     return total
+
+
+def da_agenda(dados, jogos):
+    """Inclui jogos dos clubes acompanhados que as outras fontes não trouxeram (sem precisar de chave)."""
+    ids_liga = {"brasileirao": 71, "brasileirao serie a": 71, "copa do brasil": 73,
+                "libertadores": 13, "copa libertadores": 13}
+    novos = 0
+    for x in dados.get("jogos", []):
+        casa, fora = x.get("mandante"), x.get("visitante")
+        nome = x.get("competicao") or x.get("categoria") or "Futebol"
+        if not casa or not fora or BASE_FEM.search(f"{x.get('titulo', '')} {x.get('categoria', '')} {nome}"):
+            continue
+        if not {IDS.get(norm(casa)), IDS.get(norm(fora))} - {None}:
+            continue
+        dt = datetime.fromisoformat(x["inicio_iso"]).astimezone(BRT)
+        if dt < AGORA - timedelta(hours=3):
+            continue
+        liga_id = ids_liga.get(norm(nome)) or LIGAS.get(norm(nome), ("", 0))[1]
+        novo = jogo(dt, casa, fora, nome, liga_id, escudo(casa), escudo(fora), "agenda",
+                    channels=canais_br(c.get("nome", "") for c in x.get("canais", [])))
+        if not any(mesmo_jogo(m, novo) for m in jogos):
+            jogos.append(novo)
+            novos += 1
+    return novos
+
+
+def pedir_claude(lista):
+    """Pesquisa na web as emissoras. Devolve (texto da resposta, URLs que a busca realmente retornou)."""
+    pedido = ("Pesquise onde assistir NO BRASIL a cada jogo abaixo (horário de Brasília). Só informe canais que uma "
+              "página anuncie para este jogo e esta data; não deduza pelos direitos do campeonato. Responda no fim "
+              'apenas com um array JSON: [{"id": 0, "canais": ["ESPN"], "fonte": "URL usada"}]. '
+              "Omita jogos sem anúncio.\n" + "\n".join(lista))
+    msgs, texto, urls = [{"role": "user", "content": pedido}], "", set()
+    for _ in range(4):
+        corpo = {"model": "claude-haiku-5-5", "max_tokens": 8000, "messages": msgs,
+                 "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 10,
+                            "user_location": {"type": "approximate", "country": "BR", "timezone": "America/Sao_Paulo"}}]}
+        req = urllib.request.Request("https://api.anthropic.com/v1/messages", json.dumps(corpo).encode(),
+                                     {"x-api-key": CLAUDE_KEY, "anthropic-version": "2026-10-21",
+                                      "content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=240) as r:
+            d = json.load(r)
+        for b in d["content"]:
+            if b["type"] == "text":
+                texto += b["text"]
+            elif b["type"] == "web_search_tool_result" and isinstance(b["content"], list):
+                urls |= {x["url"] for x in b["content"]}
+        if d.get("stop_reason") != "pause_turn":
+            break
+        msgs.append({"role": "assistant", "content": d["content"]})
+    return texto, urls
+
+
+def buscar_canais(jogos, antigos):
+    """Confirma canais dos jogos dos próximos 7 dias. O que já foi confirmado é reaproveitado."""
+    for m in jogos:
+        velho = next((a for a in antigos if a.get("fonte_canal") and mesmo_jogo(a, m)), None)
+        if velho and not m["channels"]:
+            m.update(channels=velho["channels"], fonte_canal=velho["fonte_canal"], broadcast_url=velho["fonte_canal"])
+    pendentes = [m for m in jogos if not m["channels"]
+                 and timedelta(0) <= datetime.fromisoformat(m["kickoff_utc"]) - AGORA <= timedelta(days=7)]
+    if not pendentes:
+        return 0
+    if not CLAUDE_KEY:
+        return 0  # sem chave: modo gratuito
+    total = 0
+    for i in range(0, len(pendentes), 8):
+        lote = pendentes[i:i + 8]
+        texto, urls = pedir_claude([f"{n}: {m['home']} x {m['away']}, {m['league']}, {m['date']}/{m['iso_date'][:4]} "
+                                    f"{m['time']}" for n, m in enumerate(lote)])
+        achado = re.search(r"\[\s*\{.*\}\s*\]", texto, re.S)
+        for item in json.loads(achado[0]) if achado else []:
+            n, canais = item.get("id"), canais_br(item.get("canais") or [])
+            if isinstance(n, int) and 0 <= n < len(lote) and canais and item.get("fonte") in urls:
+                lote[n].update(channels=canais, fonte_canal=item["fonte"], broadcast_url=item["fonte"])
+                total += 1
+    return total
+
+
+def agenda_br():
+    """Agenda de 3 dias gerada pelo workflow; se não existir, usa a publicada (só hoje)."""
+    local = os.environ.get("AGENDA_BR", "")
+    if local and Path(local).is_file():
+        return json.loads(Path(local).read_text(encoding="utf-8"))
+    print("::warning::Agenda de 3 dias indisponível; usando só a de hoje.")
+    return baixar(CANAIS_HOJE)
 
 
 def main():
@@ -199,9 +325,17 @@ def main():
             igual["channels"], igual["broadcast_url"] = s["channels"], s.get("broadcast_url", "")
 
     try:
-        print(f"Canais do dia aplicados em {canais_do_dia(jogos, baixar(CANAIS_HOJE))} jogos.")
+        agenda = agenda_br()
+        print(f"Jogos incluídos pela agenda: {da_agenda(agenda, jogos)}.")
+        print(f"Canais do dia aplicados em {canais_do_dia(jogos, agenda)} jogos.")
     except Exception as e:
         erros.append(f"Canais do dia: {e}")
+
+    try:
+        print(f"Canais confirmados pela busca: {buscar_canais(jogos, antigos)} jogos.")
+    except Exception as e:
+        erros.append(f"Busca de canais: {e}")
+    completar_canais(jogos)
 
     for e in erros:
         print(f"::warning::{e}")
