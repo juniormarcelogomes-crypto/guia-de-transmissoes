@@ -184,7 +184,9 @@ def da_sporty(feed):
 
 def mesmo_jogo(a, b):
     delta = datetime.fromisoformat(a["kickoff_utc"]) - datetime.fromisoformat(b["kickoff_utc"])
-    return abs(delta) <= timedelta(hours=3) and {chave(a["home"]), chave(a["away"])} == {chave(b["home"]), chave(b["away"])}
+    ta, tb = {chave(a["home"]), chave(a["away"])}, {chave(b["home"]), chave(b["away"])}
+    # um clube acompanhado não joga duas vezes em 3 h: basta ele coincidir (Hull x Hull City)
+    return abs(delta) <= timedelta(hours=3) and (ta == tb or any(isinstance(i, int) for i in ta & tb))
 
 
 def canais_do_dia(jogos, dados):
