@@ -1,8 +1,8 @@
 {
- "updated_at": "25/12/2026 11:56 • Brasília",
+ "updated_at": "25/12/2026 14:44 • Brasília",
  "errors": [
-  "API-Football 2026-12-25: Secret FOOTBALL_API_KEY não configurado",
-  "API-Football 2026-12-26: Secret FOOTBALL_API_KEY não configurado"
+  "API-Football 2026-12-25: {'access': 'Your account is suspended, check on https://dashboard.api-football.com.'}",
+  "API-Football 2026-12-26: {'access': 'Your account is suspended, check on https://dashboard.api-football.com.'}"
  ],
  "pinned_matches": [],
  "matches": [
@@ -18,10 +18,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/47.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/AFC%20Bournemouth.png",
-   "channels": [],
+   "channels": [
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35535?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35535?utm_source=ai_json",
+   "channels_status": "confirmado"
   },
   {
    "iso_date": "2026-12-26",
@@ -36,11 +39,33 @@
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Hull%20City.png",
    "awayLogo": "https://media.api-sports.io/football/teams/40.png",
    "channels": [
-    "ESPN"
+    "ESPN",
+    "Disney+"
    ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35537?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35537?utm_source=ai_json",
+   "channels_status": "confirmado"
+  },
+  {
+   "iso_date": "2026-12-26",
+   "date": "26/12",
+   "time": "14:30",
+   "kickoff_utc": "2026-12-26T17:30:00+00:00",
+   "home": "Hull",
+   "away": "Liverpool",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "",
+   "awayLogo": "https://media.api-sports.io/football/teams/40.png",
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
+   "source": "agenda",
+   "status_short": "NS",
+   "channels_status": "confirmado"
   },
   {
    "iso_date": "2026-12-26",
@@ -55,11 +80,33 @@
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Newcastle%20United.png",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
    "channels": [
-    "ESPN"
+    "ESPN",
+    "Disney+"
    ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35532?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35532?utm_source=ai_json",
+   "channels_status": "confirmado"
+  },
+  {
+   "iso_date": "2026-12-26",
+   "date": "26/12",
+   "time": "17:00",
+   "kickoff_utc": "2026-12-26T20:00:00+00:00",
+   "home": "Newcastle",
+   "away": "Manchester City",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Newcastle%20United.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/50.png",
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
+   "source": "agenda",
+   "status_short": "NS",
+   "channels_status": "confirmado"
   },
   {
    "iso_date": "2026-12-27",
@@ -73,10 +120,32 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Coventry%20City.png",
    "awayLogo": "https://media.api-sports.io/football/teams/49.png",
-   "channels": [],
+   "channels": [
+    "ESPN"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35541?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35541?utm_source=ai_json",
+   "channels_status": "confirmado"
+  },
+  {
+   "iso_date": "2026-12-27",
+   "date": "27/12",
+   "time": "11:00",
+   "kickoff_utc": "2026-12-27T14:00:00+00:00",
+   "home": "Coventry",
+   "away": "Chelsea",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Coventry%20City.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/49.png",
+   "channels": [
+    "ESPN"
+   ],
+   "source": "agenda",
+   "status_short": "NS",
+   "channels_status": "confirmado"
   },
   {
    "iso_date": "2026-12-27",
@@ -90,10 +159,32 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/33.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Nottingham%20Forest.png",
-   "channels": [],
+   "channels": [
+    "ESPN"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35539?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35539?utm_source=ai_json",
+   "channels_status": "confirmado"
+  },
+  {
+   "iso_date": "2026-12-27",
+   "date": "27/12",
+   "time": "13:30",
+   "kickoff_utc": "2026-12-27T16:30:00+00:00",
+   "home": "Manchester United",
+   "away": "Nottingham",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/33.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Nottingham%20Forest.png",
+   "channels": [
+    "ESPN"
+   ],
+   "source": "agenda",
+   "status_short": "NS",
+   "channels_status": "confirmado"
   },
   {
    "iso_date": "2026-12-27",
@@ -107,10 +198,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Crystal%20Palace.png",
    "awayLogo": "https://media.api-sports.io/football/teams/42.png",
-   "channels": [],
+   "channels": [
+    "CazéTV",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35540?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35540?utm_source=ai_json",
+   "channels_status": "confirmado"
   },
   {
    "iso_date": "2026-12-29",
@@ -124,10 +219,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/47.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Brighton%20%26%20Hove%20Albion.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35543?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35543?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2026-12-29",
@@ -141,10 +241,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Everton%20FC.png",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35542?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35542?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2026-12-30",
@@ -158,10 +263,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/33.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Sunderland%20AFC.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35545?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35545?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2026-12-30",
@@ -175,10 +285,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Fulham%20FC.png",
    "awayLogo": "https://media.api-sports.io/football/teams/42.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35547?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35547?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2026-12-30",
@@ -192,10 +307,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Ipswich%20Town.png",
    "awayLogo": "https://media.api-sports.io/football/teams/49.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35549?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35549?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2026-12-30",
@@ -209,10 +329,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Aston%20Villa.png",
    "awayLogo": "https://media.api-sports.io/football/teams/40.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35550?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35550?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-02",
@@ -226,10 +351,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Brighton%20%26%20Hove%20Albion.png",
    "awayLogo": "https://media.api-sports.io/football/teams/33.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35556?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35556?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-02",
@@ -243,10 +373,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Rayo%20Vallecano.png",
    "awayLogo": "https://media.api-sports.io/football/teams/530.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36214?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36214?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-02",
@@ -260,10 +393,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/40.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Coventry%20City.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35554?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35554?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-02",
@@ -277,10 +415,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/42.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Ipswich%20Town.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35555?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35555?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-02",
@@ -294,10 +437,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/497.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Frosinone%20Calcio.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38041?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38041?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-02",
@@ -311,10 +460,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/AC%20Monza.png",
    "awayLogo": "https://media.api-sports.io/football/teams/489.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38039?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38039?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-02",
@@ -328,10 +483,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/RCD%20Espanyol%20Barcelona.png",
    "awayLogo": "https://media.api-sports.io/football/teams/529.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36210?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36210?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-02",
@@ -345,10 +503,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/61.png",
    "homeLogo": "https://media.api-sports.io/football/teams/91.png",
    "awayLogo": "",
-   "channels": [],
+   "channels": [
+    "CazéTV",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38634?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38634?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-03",
@@ -362,10 +524,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/505.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/US%20Sassuolo.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38038?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38038?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-03",
@@ -379,10 +547,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/49.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Newcastle%20United.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35560?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35560?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-03",
@@ -396,10 +569,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://media.api-sports.io/football/teams/541.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Getafe%20CF.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36211?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36211?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-03",
@@ -413,10 +589,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/50.png",
    "awayLogo": "https://media.api-sports.io/football/teams/47.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35561?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35561?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-03",
@@ -430,10 +611,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Parma%20Calcio%201913.png",
    "awayLogo": "https://media.api-sports.io/football/teams/492.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38040?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38040?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-03",
@@ -447,10 +634,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/61.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/85.png",
-   "channels": [],
+   "channels": [
+    "CazéTV",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38641?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38641?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-03",
@@ -464,10 +655,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Bologna%20FC%201909.png",
    "awayLogo": "https://media.api-sports.io/football/teams/496.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38034?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38034?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-05",
@@ -481,10 +678,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Venezia%20FC.png",
    "awayLogo": "https://media.api-sports.io/football/teams/497.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38053?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38053?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-05",
@@ -498,10 +701,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/42.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Brentford%20FC.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35562?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35562?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-05",
@@ -515,10 +723,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/489.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/ACF%20Fiorentina.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38050?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38050?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-05",
@@ -532,10 +746,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/143.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/530.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/42394?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/42394?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-05",
@@ -549,10 +767,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Sunderland%20AFC.png",
    "awayLogo": "https://media.api-sports.io/football/teams/40.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35566?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35566?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-06",
@@ -566,10 +789,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/496.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Torino%20FC.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38047?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38047?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-06",
@@ -583,10 +812,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Fulham%20FC.png",
    "awayLogo": "https://media.api-sports.io/football/teams/47.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35567?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35567?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-06",
@@ -600,10 +834,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Crystal%20Palace.png",
    "awayLogo": "https://media.api-sports.io/football/teams/49.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35568?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35568?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-06",
@@ -617,10 +856,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/SS%20Lazio.png",
    "awayLogo": "https://media.api-sports.io/football/teams/505.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38048?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38048?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-06",
@@ -634,10 +879,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/143.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/541.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/42391?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/42391?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-06",
@@ -651,10 +900,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/143.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/541.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/42485?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/42485?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-06",
@@ -668,10 +921,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Leeds%20United.png",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35570?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35570?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-07",
@@ -685,10 +943,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/492.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Cagliari%20Calcio.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38051?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38051?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-07",
@@ -702,10 +966,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/143.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/529.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/42393?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/42393?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-07",
@@ -719,10 +987,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/143.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/529.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/42486?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/42486?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-07",
@@ -736,10 +1008,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/33.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Newcastle%20United.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35571?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35571?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-08",
@@ -753,10 +1030,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://media.api-sports.io/football/teams/165.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/1.FSV%20Mainz%2005.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38570?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38570?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-08",
@@ -770,10 +1053,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/45.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/42.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/41482?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/41482?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-09",
@@ -787,10 +1074,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://media.api-sports.io/football/teams/530.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Racing%20Santander.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36216?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36216?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-09",
@@ -804,10 +1094,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/497.png",
    "awayLogo": "https://media.api-sports.io/football/teams/489.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38061?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38061?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-09",
@@ -821,10 +1117,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/45.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Nottingham%20Forest.png",
    "awayLogo": "https://media.api-sports.io/football/teams/40.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/41500?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/41500?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-09",
@@ -838,10 +1138,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/Borussia%20M%C3%B6nchengladbach.png",
    "awayLogo": "https://media.api-sports.io/football/teams/157.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38571?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38571?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-09",
@@ -855,10 +1161,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/45.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/41488?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/41488?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-09",
@@ -872,10 +1182,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://media.api-sports.io/football/teams/541.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Levante%20UD.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36221?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36221?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-10",
@@ -889,10 +1202,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/45.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/47.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/41497?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/41497?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-10",
@@ -906,10 +1223,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/Hamburger%20SV.png",
    "awayLogo": "https://media.api-sports.io/football/teams/168.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38578?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38578?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-10",
@@ -923,10 +1246,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/45.png",
    "homeLogo": "https://media.api-sports.io/football/teams/49.png",
    "awayLogo": "https://media.api-sports.io/football/teams/33.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/41485?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/41485?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-10",
@@ -940,10 +1267,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/505.png",
    "awayLogo": "https://media.api-sports.io/football/teams/496.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38058?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38058?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-10",
@@ -957,10 +1290,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/CA%20Osasuna.png",
    "awayLogo": "https://media.api-sports.io/football/teams/529.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36224?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36224?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-11",
@@ -974,10 +1310,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Udinese%20Calcio.png",
    "awayLogo": "https://media.api-sports.io/football/teams/492.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38063?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38063?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-12",
@@ -991,10 +1333,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/165.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38582?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38582?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-12",
@@ -1008,10 +1356,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/48.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Everton%20FC.png",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/42334?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/42334?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-13",
@@ -1025,10 +1377,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://media.api-sports.io/football/teams/157.png",
    "awayLogo": "https://media.api-sports.io/football/teams/168.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38583?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38583?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-13",
@@ -1042,10 +1400,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/48.png",
    "homeLogo": "https://media.api-sports.io/football/teams/40.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Crystal%20Palace.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/42335?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/42335?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-15",
@@ -1059,10 +1421,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Parma%20Calcio%201913.png",
    "awayLogo": "https://media.api-sports.io/football/teams/505.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38071?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38071?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-15",
@@ -1076,10 +1444,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Atalanta%20BC.png",
    "awayLogo": "https://media.api-sports.io/football/teams/497.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38064?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38064?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1093,10 +1467,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://media.api-sports.io/football/teams/165.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/SC%20Freiburg.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38590?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38590?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1110,10 +1490,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Hull%20City.png",
    "awayLogo": "https://media.api-sports.io/football/teams/42.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35579?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35579?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1127,10 +1512,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/40.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Crystal%20Palace.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35574?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35574?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1144,10 +1534,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/49.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Sunderland%20AFC.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35576?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35576?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1161,10 +1556,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/50.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Nottingham%20Forest.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35577?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35577?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1178,10 +1578,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/61.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/France%20-%20Ligue%201/Angers%20SCO.png",
    "awayLogo": "https://media.api-sports.io/football/teams/85.png",
-   "channels": [],
+   "channels": [
+    "CazéTV",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38643?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38643?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1195,10 +1599,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/Eintracht%20Frankfurt.png",
    "awayLogo": "https://media.api-sports.io/football/teams/157.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38592?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38592?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1212,10 +1622,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Aston%20Villa.png",
    "awayLogo": "https://media.api-sports.io/football/teams/33.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35580?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35580?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-16",
@@ -1229,10 +1644,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/492.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/ACF%20Fiorentina.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38070?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38070?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-17",
@@ -1246,10 +1667,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://media.api-sports.io/football/teams/529.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Elche%20CF.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36226?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36226?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-17",
@@ -1263,10 +1687,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://media.api-sports.io/football/teams/530.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Real%20Sociedad.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36227?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36227?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-17",
@@ -1280,10 +1707,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/M%C3%A1laga%20CF.png",
    "awayLogo": "https://media.api-sports.io/football/teams/541.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36229?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/36229?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-17",
@@ -1297,10 +1727,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/61.png",
    "homeLogo": "https://media.api-sports.io/football/teams/91.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/France%20-%20Ligue%201/Stade%20Brestois%2029.png",
-   "channels": [],
+   "channels": [
+    "CazéTV",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38649?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38649?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-17",
@@ -1314,10 +1748,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://media.api-sports.io/football/teams/168.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/FC%20Schalke%2004.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38596?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38596?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-17",
@@ -1331,10 +1771,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/47.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Leeds%20United.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35575?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35575?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-17",
@@ -1348,10 +1793,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/489.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Torino%20FC.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38069?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38069?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-17",
@@ -1365,10 +1816,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/496.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Genoa%20CFC.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38066?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38066?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-19",
@@ -1382,10 +1839,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/530.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37857?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37857?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-19",
@@ -1400,11 +1863,12 @@
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Greece%20-%20Super%20League%201/AEK%20Athens.png",
    "awayLogo": "https://media.api-sports.io/football/teams/497.png",
    "channels": [
-    "HBO Max (Brazil)"
+    "HBO Max"
    ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37855?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37855?utm_source=ai_json",
+   "channels_status": "confirmado"
   },
   {
    "iso_date": "2027-01-19",
@@ -1419,11 +1883,12 @@
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Aston%20Villa.png",
    "awayLogo": "https://media.api-sports.io/football/teams/165.png",
    "channels": [
-    "HBO Max (Brazil)"
+    "HBO Max"
    ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37856?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37856?utm_source=ai_json",
+   "channels_status": "confirmado"
   },
   {
    "iso_date": "2027-01-19",
@@ -1437,10 +1902,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "https://media.api-sports.io/football/teams/505.png",
    "awayLogo": "https://media.api-sports.io/football/teams/40.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37860?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37860?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-19",
@@ -1454,10 +1925,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "https://media.api-sports.io/football/teams/541.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Austria%20-%20Bundesliga/LASK.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37862?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37862?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-20",
@@ -1471,10 +1948,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/492.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37870?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37870?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-20",
@@ -1488,10 +1971,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/85.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37864?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37864?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-20",
@@ -1505,10 +1994,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37866?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37866?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-20",
@@ -1522,10 +2017,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "https://media.api-sports.io/football/teams/33.png",
    "awayLogo": "https://media.api-sports.io/football/teams/157.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37867?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37867?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-20",
@@ -1539,10 +2040,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Real%20Betis%20Balompi%C3%A9.png",
    "awayLogo": "https://media.api-sports.io/football/teams/42.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37869?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37869?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-20",
@@ -1556,10 +2063,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/2.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Portugal%20-%20Liga%20Portugal/Sporting%20CP.png",
    "awayLogo": "https://media.api-sports.io/football/teams/529.png",
-   "channels": [],
+   "channels": [
+    "TNT Sports",
+    "HBO Max",
+    "SBT",
+    "Space"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37871?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37871?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-21",
@@ -1573,10 +2086,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/3.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/496.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37914?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37914?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-21",
@@ -1590,10 +2106,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/3.png",
    "homeLogo": "https://media.api-sports.io/football/teams/168.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Austria%20-%20Bundesliga/Red%20Bull%20Salzburg.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37910?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37910?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-21",
@@ -1607,10 +2126,13 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/3.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Bulgaria%20-%20efbet%20Liga/Levski%20Sofia.png",
    "awayLogo": "https://media.api-sports.io/football/teams/489.png",
-   "channels": [],
+   "channels": [
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/37918?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/37918?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-22",
@@ -1624,10 +2146,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/61.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/France%20-%20Ligue%201/ESTAC%20Troyes.png",
    "awayLogo": "https://media.api-sports.io/football/teams/91.png",
-   "channels": [],
+   "channels": [
+    "CazéTV",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38651?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38651?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-23",
@@ -1641,10 +2167,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/VfB%20Stuttgart.png",
    "awayLogo": "https://media.api-sports.io/football/teams/157.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38599?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38599?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-23",
@@ -1658,10 +2190,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/505.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Venezia%20FC.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38079?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38079?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-23",
@@ -1675,10 +2213,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/Hamburger%20SV.png",
    "awayLogo": "https://media.api-sports.io/football/teams/165.png",
-   "channels": [],
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38601?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38601?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-23",
@@ -1692,10 +2236,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://media.api-sports.io/football/teams/42.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Newcastle%20United.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35584?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35584?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-23",
@@ -1709,10 +2258,14 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/61.png",
    "homeLogo": "https://media.api-sports.io/football/teams/85.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/France%20-%20Ligue%201/AJ%20Auxerre.png",
-   "channels": [],
+   "channels": [
+    "CazéTV",
+    "Xsports"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38653?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38653?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-23",
@@ -1726,10 +2279,16 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "https://media.api-sports.io/football/teams/497.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Udinese%20Calcio.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38083?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38083?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-23",
@@ -1743,10 +2302,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Brighton%20%26%20Hove%20Albion.png",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35586?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35586?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-24",
@@ -1760,10 +2324,15 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Crystal%20Palace.png",
    "awayLogo": "https://media.api-sports.io/football/teams/47.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35587?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/35587?utm_source=ai_json",
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2027-01-24",
@@ -1777,10 +2346,144 @@
    "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
    "homeLogo": "",
    "awayLogo": "https://media.api-sports.io/football/teams/492.png",
-   "channels": [],
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
    "source": "sporty",
    "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/38075?utm_source=ai_json"
+   "broadcast_url": "https://app.sporty.live/fixture/38075?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-24",
+   "date": "24/01",
+   "time": "13:00",
+   "kickoff_utc": "2027-01-24T16:00:00+00:00",
+   "home": "Real Madrid",
+   "away": "Real Betis",
+   "league": "La Liga",
+   "league_id": 140,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/541.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Real%20Betis%20Balompi%C3%A9.png",
+   "channels": [
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/36239?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-24",
+   "date": "24/01",
+   "time": "13:00",
+   "kickoff_utc": "2027-01-24T16:00:00+00:00",
+   "home": "Deportivo Alavés",
+   "away": "Barcelona",
+   "league": "La Liga",
+   "league_id": 140,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Deportivo%20Alav%C3%A9s.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/529.png",
+   "channels": [
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/36240?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-24",
+   "date": "24/01",
+   "time": "13:00",
+   "kickoff_utc": "2027-01-24T16:00:00+00:00",
+   "home": "Deportivo La Coruna",
+   "away": "Atletico Madrid",
+   "league": "La Liga",
+   "league_id": 140,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
+   "homeLogo": "",
+   "awayLogo": "https://media.api-sports.io/football/teams/530.png",
+   "channels": [
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/36241?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-24",
+   "date": "24/01",
+   "time": "13:30",
+   "kickoff_utc": "2027-01-24T16:30:00+00:00",
+   "home": "Bayer Leverkusen",
+   "away": "Elversberg",
+   "league": "Bundesliga",
+   "league_id": 78,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/78.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/168.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Germany%20-%20Bundesliga/SV%2007%20Elversberg.png",
+   "channels": [
+    "SporTV",
+    "CazéTV",
+    "Canal GOAT",
+    "Xsports"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38604?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-24",
+   "date": "24/01",
+   "time": "13:30",
+   "kickoff_utc": "2027-01-24T16:30:00+00:00",
+   "home": "Manchester United",
+   "away": "Liverpool",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/33.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/40.png",
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/35582?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-24",
+   "date": "24/01",
+   "time": "14:00",
+   "kickoff_utc": "2027-01-24T17:00:00+00:00",
+   "home": "Frosinone",
+   "away": "AC Milan",
+   "league": "Serie A (Itália)",
+   "league_id": 135,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Italy%20-%20Serie%20A/Frosinone%20Calcio.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/489.png",
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV",
+    "SportyNet"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38077?utm_source=ai_json",
+   "channels_status": "provavel"
   }
  ]
 }
