@@ -19,9 +19,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Coletar agenda brasileira (hoje + 2 dias)
+        continue-on-error: true
+        run: |
+          git clone -q https://github.com/sants2tech/sants-jogos-do-dia.git /tmp/agenda
+          cd /tmp/agenda
+          git checkout -q 033f8ad4690e1b85be0dd447ec988d96e0b1b8fb  # versão fixa e revisável
+          python scripts/atualizar.py --varios-dias --dias 3 --saida /tmp/saida
       - name: Atualizar jogos
         env:
+          AGENDA_BR: /tmp/saida/data/jogos.json
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scripts/atualizar_jogos.py
       - name: Salvar jogos.json
         run: |
