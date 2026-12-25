@@ -320,16 +320,17 @@
 
     const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
 
-    const channelsHtml = (channels, sourceUrl) => {
+    const channelsHtml = (channels, sourceUrl, status) => {
       const list = Array.isArray(channels) && channels.length ? channels : ["Transmissão não confirmada"];
       const badges = list.map(c => {
         const logo = (CHANNEL_LOGOS.find(([re]) => re.test(c)) || [])[1];
         const img = logo ? `<img class="ch-logo" src="${logo}" alt="" onerror="this.replaceWith('📺 ')">` : "📺 ";
         return `<span class="ch ${chClass(c)}">${img}${escapeHtml(c)}</span>`;
       }).join("");
-      const safeUrl = typeof sourceUrl === "string" && /^https:\/\/(sporty\.live|app\.sporty\.live)\//.test(sourceUrl) ? sourceUrl : "";
+      const safeUrl = typeof sourceUrl === "string" && /^https:\/\//.test(sourceUrl) ? sourceUrl : "";
       const source = safeUrl && channels && channels.length ? `<a class="broadcast-source" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Ver fonte ↗</a>` : "";
-      return badges + source;
+      const aviso = status === "provavel" ? `<span class="broadcast-source" style="text-decoration:none">Detentores no Brasil • canal deste jogo a confirmar:</span>` : "";
+      return aviso + badges + (aviso ? "" : source);
     };
 
     const matchCard = (m, isPinned = false) => {
@@ -349,7 +350,7 @@
             <div class="center-time"><span class="time">${centerTop}</span><span class="date-sub">${centerSub}</span></div>
             <div class="team away">${crestHtml(m.away, aLogo)}<span class="team-name">${m.away}</span></div>
           </div>
-          <div class="channels">${channelsHtml(m.channels, m.broadcast_url)}</div>
+          <div class="channels">${channelsHtml(m.channels, m.broadcast_url, m.channels_status)}</div>
         </article>
       `;
     };
