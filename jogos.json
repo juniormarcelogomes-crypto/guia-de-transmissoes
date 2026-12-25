@@ -1,5 +1,5 @@
 {
- "updated_at": "25/12/2026 05:20 • Brasília",
+ "updated_at": "25/12/2026 11:56 • Brasília",
  "errors": [
   "API-Football 2026-12-25: Secret FOOTBALL_API_KEY não configurado",
   "API-Football 2026-12-26: Secret FOOTBALL_API_KEY não configurado"
@@ -1747,6 +1747,40 @@
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/35586?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-24",
+   "date": "24/01",
+   "time": "11:00",
+   "kickoff_utc": "2027-01-24T14:00:00+00:00",
+   "home": "Crystal Palace",
+   "away": "Tottenham Hotspur",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Crystal%20Palace.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/47.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/35587?utm_source=ai_json"
+  },
+  {
+   "iso_date": "2027-01-24",
+   "date": "24/01",
+   "time": "11:00",
+   "kickoff_utc": "2027-01-24T14:00:00+00:00",
+   "home": "Como",
+   "away": "Napoli",
+   "league": "Serie A (Itália)",
+   "league_id": 135,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/135.png",
+   "homeLogo": "",
+   "awayLogo": "https://media.api-sports.io/football/teams/492.png",
+   "channels": [],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38075?utm_source=ai_json"
   }
  ]
 }
