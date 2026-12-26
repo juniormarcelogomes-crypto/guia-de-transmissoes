@@ -1,8 +1,8 @@
 {
- "updated_at": "25/12/2026 18:48 • Brasília",
+ "updated_at": "26/12/2026 05:03 • Brasília",
  "errors": [
-  "API-Football 2026-12-25: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}",
-  "API-Football 2026-12-26: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}"
+  "API-Football 2026-12-26: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}",
+  "API-Football 2026-12-27: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}"
  ],
  "pinned_matches": [],
  "matches": [
@@ -81,7 +81,8 @@
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Coventry%20City.png",
    "awayLogo": "https://media.api-sports.io/football/teams/49.png",
    "channels": [
-    "ESPN"
+    "ESPN",
+    "Disney+"
    ],
    "source": "sporty",
    "status_short": "NS",
@@ -101,7 +102,8 @@
    "homeLogo": "https://media.api-sports.io/football/teams/33.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Nottingham%20Forest.png",
    "channels": [
-    "ESPN"
+    "ESPN",
+    "Disney+"
    ],
    "source": "sporty",
    "status_short": "NS",
