@@ -1,52 +1,11 @@
 {
- "updated_at": "26/12/2026 11:48 • Brasília",
+ "updated_at": "26/12/2026 18:46 • Brasília",
  "errors": [
   "API-Football 2026-12-26: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}",
   "API-Football 2026-12-27: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}"
  ],
  "pinned_matches": [],
  "matches": [
-  {
-   "iso_date": "2026-12-26",
-   "date": "26/12",
-   "time": "12:00",
-   "kickoff_utc": "2026-12-26T15:00:00+00:00",
-   "home": "Tottenham Hotspur",
-   "away": "Bournemouth",
-   "league": "Premier League",
-   "league_id": 39,
-   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
-   "homeLogo": "https://media.api-sports.io/football/teams/47.png",
-   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/AFC%20Bournemouth.png",
-   "channels": [
-    "Disney+"
-   ],
-   "source": "sporty",
-   "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35535?utm_source=ai_json",
-   "channels_status": "confirmado"
-  },
-  {
-   "iso_date": "2026-12-26",
-   "date": "26/12",
-   "time": "14:30",
-   "kickoff_utc": "2026-12-26T17:30:00+00:00",
-   "home": "Hull City",
-   "away": "Liverpool",
-   "league": "Premier League",
-   "league_id": 39,
-   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
-   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Hull%20City.png",
-   "awayLogo": "https://media.api-sports.io/football/teams/40.png",
-   "channels": [
-    "ESPN",
-    "Disney+"
-   ],
-   "source": "sporty",
-   "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35537?utm_source=ai_json",
-   "channels_status": "confirmado"
-  },
   {
    "iso_date": "2026-12-26",
    "date": "26/12",
@@ -2388,6 +2347,28 @@
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/38080?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-25",
+   "date": "25/01",
+   "time": "17:00",
+   "kickoff_utc": "2027-01-25T20:00:00+00:00",
+   "home": "Leeds United",
+   "away": "Chelsea",
+   "league": "Premier League",
+   "league_id": 39,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
+   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Leeds%20United.png",
+   "awayLogo": "https://media.api-sports.io/football/teams/49.png",
+   "channels": [
+    "ESPN",
+    "Disney+",
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/35589?utm_source=ai_json",
    "channels_status": "provavel"
   }
  ]
