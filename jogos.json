@@ -1,5 +1,5 @@
 {
- "updated_at": "27/12/2026 05:03 • Brasília",
+ "updated_at": "27/12/2026 11:49 • Brasília",
  "errors": [
   "API-Football 2026-12-27: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}",
   "API-Football 2026-12-28: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}"
@@ -82,12 +82,14 @@
    "homeLogo": "https://media.api-sports.io/football/teams/47.png",
    "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Brighton%20%26%20Hove%20Albion.png",
    "channels": [
-    "ESPN 4"
+    "ESPN",
+    "Disney+",
+    "CazéTV"
    ],
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/35543?utm_source=ai_json",
-   "channels_status": "confirmado"
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2026-12-29",
@@ -102,12 +104,14 @@
    "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Everton%20FC.png",
    "awayLogo": "https://media.api-sports.io/football/teams/50.png",
    "channels": [
-    "ESPN"
+    "ESPN",
+    "Disney+",
+    "CazéTV"
    ],
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/35542?utm_source=ai_json",
-   "channels_status": "confirmado"
+   "channels_status": "provavel"
   },
   {
    "iso_date": "2026-12-30",
