@@ -1,5 +1,5 @@
 {
- "updated_at": "29/12/2026 12:00 • Brasília",
+ "updated_at": "29/12/2026 18:53 • Brasília",
  "errors": [
   "API-Football 2026-12-29: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}",
   "API-Football 2026-12-30: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}"
@@ -2627,6 +2627,66 @@
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/38357?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-28",
+   "date": "28/01",
+   "time": "17:00",
+   "kickoff_utc": "2027-01-28T20:00:00+00:00",
+   "home": "Juventus",
+   "away": "Real Sociedad",
+   "league": "Europa League",
+   "league_id": 3,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/3.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/496.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Real%20Sociedad.png",
+   "channels": [
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38398?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-28",
+   "date": "28/01",
+   "time": "17:00",
+   "kickoff_utc": "2027-01-28T20:00:00+00:00",
+   "home": "Lyon",
+   "away": "Bayer Leverkusen",
+   "league": "Europa League",
+   "league_id": 3,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/3.png",
+   "homeLogo": "",
+   "awayLogo": "https://media.api-sports.io/football/teams/168.png",
+   "channels": [
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38399?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-28",
+   "date": "28/01",
+   "time": "17:00",
+   "kickoff_utc": "2027-01-28T20:00:00+00:00",
+   "home": "AC Milan",
+   "away": "Ararat-Armenia",
+   "league": "Europa League",
+   "league_id": 3,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/3.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/489.png",
+   "awayLogo": "",
+   "channels": [
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/38401?utm_source=ai_json",
    "channels_status": "provavel"
   }
  ]
