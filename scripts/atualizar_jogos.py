@@ -93,7 +93,33 @@ def completar_canais(jogos):
             m["channels"], m["channels_status"] = list(DIREITOS_BR[m["league_id"]]), "provavel"
 
 
-BASE_FEM = re.compile(r"women|femin|\bu-?(15|17|19|20|21|23)\b|youth|junior|\bsub-?\d\d|\bW$", re.I)
+_BASE_FEM = re.compile(r"women|femin|\bu[- ]?(15|17|19|20|21|23)\b|\bsub[- ]?\d\d|youth|junior|juvenil|"
+                       r"aspirantes|copinha|copa sao paulo|\bW$", re.I)
+
+# A agenda marca até NBA e NBB como "Futebol": só vale competição desta lista. Para incluir uma, some aqui.
+COMP_FUTEBOL = re.compile(
+    r"brasileir|copa do brasil|supercopa|libertadores|copa sul americana|recopa|carioca|paulista|mineiro|gaucho|"
+    r"premier league|fa cup|efl cup|community shield|la ?liga|copa del rey|copa do rei|serie a|coppa italia|"
+    r"bundesliga|dfb pokal|ligue 1|coupe de france|champions league|liga dos campeoes|europa league|"
+    r"conference league|mundial de clubes|club world cup|intercontinental|amistoso|friendl")
+OUTRO_ESPORTE = re.compile(r"basquete|basket|\bnb[ab]\b|volei|volley|futsal|handebol|futebol americano|\bnfl\b|beach")
+
+
+def sem_acento(texto):
+    v = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode()
+    return v.lower().replace("-", " ")
+
+
+def base_ou_fem(texto):
+    v = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode()
+    return bool(_BASE_FEM.search(v))
+
+
+def futebol_principal(x):
+    """Jogo da agenda que é futebol de campo, masculino e profissional."""
+    texto = " ".join(str(x.get(k) or "") for k in ("titulo", "mandante", "visitante", "categoria", "competicao"))
+    comp = sem_acento(x.get("competicao") or x.get("categoria"))
+    return bool(COMP_FUTEBOL.search(comp)) and not OUTRO_ESPORTE.search(sem_acento(texto)) and not base_ou_fem(texto)
 
 
 def norm(nome):
@@ -143,7 +169,7 @@ def da_api(dia):
         casa, fora, liga, fx = x["teams"]["home"], x["teams"]["away"], x["league"], x["fixture"]
         if not ({casa["id"], fora["id"]} & TIMES.keys()):
             continue
-        if any(BASE_FEM.search(t or "") for t in (liga["name"], casa["name"], fora["name"])):
+        if any(base_ou_fem(t) for t in (liga["name"], casa["name"], fora["name"])):
             continue
         st = fx["status"]["short"]
         extra = {"fixture_id": fx["id"], "status_short": st}
@@ -168,7 +194,7 @@ def da_sporty(feed):
         if "football" not in f.get("sport", "").lower() or "american" in f.get("sport", "").lower():
             continue
         partes = re.split(r"\s+vs\.?\s+", f.get("name", ""), maxsplit=1)
-        if len(partes) != 2 or BASE_FEM.search(f["name"] + " " + f.get("competition", "")):
+        if len(partes) != 2 or base_ou_fem(f["name"] + " " + f.get("competition", "")):
             continue
         if not any(IDS.get(norm(p)) in EUROPA for p in partes):
             continue
@@ -193,7 +219,7 @@ def canais_do_dia(jogos, dados):
     """Completa a emissora dos jogos de hoje (um clube acompanhado + horário até 30 min de diferença)."""
     total = 0
     for x in dados.get("jogos", []):
-        if BASE_FEM.search(f"{x.get('titulo', '')} {x.get('categoria', '')} {x.get('competicao', '')}"):
+        if not futebol_principal(x):
             continue
         ids = {IDS.get(norm(x.get(k))) for k in ("mandante", "visitante")} - {None}
         nomes = canais_br(c.get("nome", "") for c in x.get("canais", []))
@@ -216,7 +242,7 @@ def da_agenda(dados, jogos):
     for x in dados.get("jogos", []):
         casa, fora = x.get("mandante"), x.get("visitante")
         nome = x.get("competicao") or x.get("categoria") or "Futebol"
-        if not casa or not fora or BASE_FEM.search(f"{x.get('titulo', '')} {x.get('categoria', '')} {nome}"):
+        if not casa or not fora or not futebol_principal(x):
             continue
         if not {IDS.get(norm(casa)), IDS.get(norm(fora))} - {None}:
             continue
