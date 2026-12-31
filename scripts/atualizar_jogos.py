@@ -320,6 +320,22 @@ def agenda_br():
     return baixar(CANAIS_HOJE)
 
 
+def preservar(jogos, antigos):
+    """Mantém os links já achados e os jogos de ontem e de hoje, para os melhores momentos."""
+    ontem = (AGORA - timedelta(days=1)).strftime("%Y-%m-%d")
+    for a in antigos:
+        if not ontem <= a.get("iso_date", "") <= AGORA.strftime("%Y-%m-%d"):
+            continue
+        novo = next((m for m in jogos if mesmo_jogo(m, a)), None)
+        if novo is None:
+            if datetime.fromisoformat(a["kickoff_utc"]) <= AGORA:
+                jogos.append(a)
+            continue
+        for k in ("youtubeLiveUrl", "youtubeBroadcaster", "highlightsUrl"):
+            if a.get(k):
+                novo.setdefault(k, a[k])
+
+
 def main():
     try:
         antigos = [m for m in json.loads(SAIDA.read_text(encoding="utf-8"))["matches"] if "source" in m]
@@ -364,6 +380,7 @@ def main():
     except Exception as e:
         erros.append(f"Busca de canais: {e}")
     completar_canais(jogos)
+    preservar(jogos, antigos)
 
     for e in erros:
         print(f"::warning::{e}")

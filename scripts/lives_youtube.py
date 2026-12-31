@@ -18,6 +18,7 @@ APELIDOS = {
     "manchester united": ["man united"], "atletico mineiro": ["atletico mg"],
 }
 IGNORAR = re.compile(r"\b(pre jogo|pos jogo|react|melhores momentos|feminino|sub ?\d\d)\b")
+IGNORAR_MM = re.compile(r"\b(react|feminino|sub ?\d\d)\b")
 
 
 def norm(t):
@@ -49,7 +50,7 @@ def api(recurso, **p):
         return json.load(r)
 
 
-def lives(arroba, esperado):
+def videos_do_canal(arroba, esperado):
     itens = api("channels", part="snippet,contentDetails", forHandle=arroba).get("items")
     nome = itens[0]["snippet"]["title"] if itens else ""
     if esperado not in norm(nome).replace(" ", ""):
@@ -65,12 +66,30 @@ def lives(arroba, esperado):
             break
     saida = []
     for i in range(0, len(ids), 50):
-        for v in api("videos", part="snippet,liveStreamingDetails", id=",".join(ids[i:i + 50])).get("items", []):
-            d = v.get("liveStreamingDetails", {})
-            ini = d.get("actualStartTime") or d.get("scheduledStartTime")
-            if ini and v["snippet"].get("liveBroadcastContent") in ("live", "upcoming"):
-                saida.append({"id": v["id"], "titulo": v["snippet"]["title"], "inicio": quando(ini)})
+        saida += api("videos", part="snippet,liveStreamingDetails", id=",".join(ids[i:i + 50])).get("items", [])
     return saida
+
+
+def lives(videos):
+    saida = []
+    for v in videos:
+        d = v.get("liveStreamingDetails", {})
+        ini = d.get("actualStartTime") or d.get("scheduledStartTime")
+        if ini and v["snippet"].get("liveBroadcastContent") in ("live", "upcoming"):
+            saida.append({"id": v["id"], "titulo": v["snippet"]["title"], "inicio": quando(ini)})
+    return saida
+
+
+def achar_melhores(jogo, videos):
+    """Melhores momentos em PT-BR: só dos canais brasileiros, publicado depois do jogo, citando os dois times."""
+    inicio = quando(jogo["kickoff_utc"])
+    for v in videos:
+        titulo = norm(v["snippet"]["title"])
+        depois = quando(v["snippet"]["publishedAt"]) - inicio
+        if ("melhores momentos" in titulo and v["snippet"].get("liveBroadcastContent", "none") == "none"
+                and timedelta(minutes=90) <= depois <= timedelta(hours=30) and not IGNORAR_MM.search(titulo)
+                and cita(titulo, jogo["home"]) and cita(titulo, jogo["away"])):
+            return v
 
 
 def main():
@@ -78,27 +97,36 @@ def main():
         sys.exit("Falta o secret YOUTUBE_API_KEY")
     dados = json.loads(ARQ.read_text(encoding="utf-8"))
     agora = datetime.now(timezone.utc)
-    jogos = [m for m in dados["matches"] if m.get("kickoff_utc")
-             and timedelta(hours=-3) <= quando(m["kickoff_utc"]) - agora <= timedelta(hours=24)
-             and not m.get("youtubeLiveUrl")]
-    if not jogos:
+
+    def janela(campo, de, ate):
+        return [m for m in dados["matches"] if m.get("kickoff_utc") and not m.get(campo)
+                and de <= quando(m["kickoff_utc"]) - agora <= ate]
+
+    ao_vivo = janela("youtubeLiveUrl", timedelta(hours=-3), timedelta(hours=24))
+    encerrados = janela("highlightsUrl", timedelta(hours=-30), timedelta(minutes=-105))
+    if not ao_vivo and not encerrados:
         return print("Nenhum jogo sem link na janela.")
     mudou = 0
     for nome, arroba, esperado in CANAIS:
         try:
-            videos = lives(arroba, esperado)
+            videos = videos_do_canal(arroba, esperado)
         except Exception as e:  # não imprime a URL, que contém a chave
             print(f"::warning::{nome}: {type(e).__name__} {getattr(e, 'code', '')}")
             continue
-        for m in jogos:
-            v = not m.get("youtubeLiveUrl") and achar(m, videos)
+        transmissoes = lives(videos)
+        for m in ao_vivo:
+            v = not m.get("youtubeLiveUrl") and achar(m, transmissoes)
             if v:
                 m["youtubeLiveUrl"] = f"https://www.youtube.com/watch?v={v['id']}"
                 m["youtubeBroadcaster"] = nome
                 if nome not in m["channels"]:
                     m["channels"].insert(0, nome)
                 mudou += 1
-                print(f"{m['home']} x {m['away']}: {nome} ({v['titulo']})")
+        for m in encerrados:
+            v = not m.get("highlightsUrl") and achar_melhores(m, videos)
+            if v:
+                m["highlightsUrl"] = f"https://www.youtube.com/watch?v={v['id']}"
+                mudou += 1
     if mudou:
         ARQ.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{mudou} links gravados.")
