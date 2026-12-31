@@ -331,7 +331,7 @@ def preservar(jogos, antigos):
             if datetime.fromisoformat(a["kickoff_utc"]) <= AGORA:
                 jogos.append(a)
             continue
-        for k in ("youtubeLiveUrl", "youtubeBroadcaster", "highlightsUrl"):
+        for k in ("youtubeLiveUrl", "youtubeBroadcaster", "highlightsUrl", "score"):
             if a.get(k):
                 novo.setdefault(k, a[k])
 
@@ -344,7 +344,8 @@ def main():
     hoje = AGORA.strftime("%Y-%m-%d")
     jogos, erros, ok = [], [], 0
 
-    for dia in (hoje, (AGORA + timedelta(days=1)).strftime("%Y-%m-%d")):
+    ontem = (AGORA - timedelta(days=1)).strftime("%Y-%m-%d")
+    for dia in (ontem, hoje, (AGORA + timedelta(days=1)).strftime("%Y-%m-%d")):
         try:
             if not API_KEY:
                 raise RuntimeError("Secret FOOTBALL_API_KEY não configurado")
