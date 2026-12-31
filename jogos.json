@@ -1,95 +1,11 @@
 {
- "updated_at": "30/12/2026 12:14 • Brasília",
+ "updated_at": "30/12/2026 22:45 • Brasília",
  "errors": [
   "API-Football 2026-12-30: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}",
   "API-Football 2026-12-31: {'token': 'Error/Missing application key. Go to https://www.api-football.com/documentation-v3 to learn how to get your API application key.'}"
  ],
  "pinned_matches": [],
  "matches": [
-  {
-   "iso_date": "2026-12-30",
-   "date": "30/12",
-   "time": "16:30",
-   "kickoff_utc": "2026-12-30T19:30:00+00:00",
-   "home": "Manchester United",
-   "away": "Sunderland",
-   "league": "Premier League",
-   "league_id": 39,
-   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
-   "homeLogo": "https://media.api-sports.io/football/teams/33.png",
-   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Sunderland%20AFC.png",
-   "channels": [
-    "ESPN 2",
-    "Disney+"
-   ],
-   "source": "sporty",
-   "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35545?utm_source=ai_json",
-   "channels_status": "confirmado"
-  },
-  {
-   "iso_date": "2026-12-30",
-   "date": "30/12",
-   "time": "16:30",
-   "kickoff_utc": "2026-12-30T19:30:00+00:00",
-   "home": "Fulham",
-   "away": "Arsenal",
-   "league": "Premier League",
-   "league_id": 39,
-   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
-   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Fulham%20FC.png",
-   "awayLogo": "https://media.api-sports.io/football/teams/42.png",
-   "channels": [
-    "ESPN",
-    "Disney+"
-   ],
-   "source": "sporty",
-   "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35547?utm_source=ai_json",
-   "channels_status": "confirmado"
-  },
-  {
-   "iso_date": "2026-12-30",
-   "date": "30/12",
-   "time": "17:15",
-   "kickoff_utc": "2026-12-30T20:15:00+00:00",
-   "home": "Ipswich Town",
-   "away": "Chelsea",
-   "league": "Premier League",
-   "league_id": 39,
-   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
-   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Ipswich%20Town.png",
-   "awayLogo": "https://media.api-sports.io/football/teams/49.png",
-   "channels": [
-    "CazéTV",
-    "Disney+"
-   ],
-   "source": "sporty",
-   "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35549?utm_source=ai_json",
-   "channels_status": "confirmado"
-  },
-  {
-   "iso_date": "2026-12-30",
-   "date": "30/12",
-   "time": "17:15",
-   "kickoff_utc": "2026-12-30T20:15:00+00:00",
-   "home": "Aston Villa",
-   "away": "Liverpool",
-   "league": "Premier League",
-   "league_id": 39,
-   "leagueLogo": "https://media.api-sports.io/football/leagues/39.png",
-   "homeLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/England%20-%20Premier%20League/Aston%20Villa.png",
-   "awayLogo": "https://media.api-sports.io/football/teams/40.png",
-   "channels": [
-    "ESPN 4",
-    "Disney+"
-   ],
-   "source": "sporty",
-   "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/35550?utm_source=ai_json",
-   "channels_status": "confirmado"
-  },
   {
    "iso_date": "2027-01-02",
    "date": "02/01",
@@ -1278,6 +1194,26 @@
   {
    "iso_date": "2027-01-16",
    "date": "16/01",
+   "time": "12:15",
+   "kickoff_utc": "2027-01-16T15:15:00+00:00",
+   "home": "Atletico Madrid",
+   "away": "Real Sociedad",
+   "league": "La Liga",
+   "league_id": 140,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/530.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Real%20Sociedad.png",
+   "channels": [
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/36227?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-16",
+   "date": "16/01",
    "time": "13:15",
    "kickoff_utc": "2027-01-16T16:15:00+00:00",
    "home": "Angers",
@@ -1365,50 +1301,10 @@
    "channels_status": "provavel"
   },
   {
-   "iso_date": "2027-01-17",
-   "date": "17/01",
-   "time": "13:00",
-   "kickoff_utc": "2027-01-17T16:00:00+00:00",
-   "home": "Barcelona",
-   "away": "Elche",
-   "league": "La Liga",
-   "league_id": 140,
-   "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
-   "homeLogo": "https://media.api-sports.io/football/teams/529.png",
-   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Elche%20CF.png",
-   "channels": [
-    "CazéTV"
-   ],
-   "source": "sporty",
-   "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36226?utm_source=ai_json",
-   "channels_status": "provavel"
-  },
-  {
-   "iso_date": "2027-01-17",
-   "date": "17/01",
-   "time": "13:00",
-   "kickoff_utc": "2027-01-17T16:00:00+00:00",
-   "home": "Atletico Madrid",
-   "away": "Real Sociedad",
-   "league": "La Liga",
-   "league_id": 140,
-   "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
-   "homeLogo": "https://media.api-sports.io/football/teams/530.png",
-   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Real%20Sociedad.png",
-   "channels": [
-    "CazéTV"
-   ],
-   "source": "sporty",
-   "status_short": "NS",
-   "broadcast_url": "https://app.sporty.live/fixture/36227?utm_source=ai_json",
-   "channels_status": "provavel"
-  },
-  {
-   "iso_date": "2027-01-17",
-   "date": "17/01",
-   "time": "13:00",
-   "kickoff_utc": "2027-01-17T16:00:00+00:00",
+   "iso_date": "2027-01-16",
+   "date": "16/01",
+   "time": "17:00",
+   "kickoff_utc": "2027-01-16T20:00:00+00:00",
    "home": "Malaga",
    "away": "Real Madrid",
    "league": "La Liga",
@@ -1422,6 +1318,26 @@
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/36229?utm_source=ai_json",
+   "channels_status": "provavel"
+  },
+  {
+   "iso_date": "2027-01-17",
+   "date": "17/01",
+   "time": "12:15",
+   "kickoff_utc": "2027-01-17T15:15:00+00:00",
+   "home": "Barcelona",
+   "away": "Elche",
+   "league": "La Liga",
+   "league_id": 140,
+   "leagueLogo": "https://media.api-sports.io/football/leagues/140.png",
+   "homeLogo": "https://media.api-sports.io/football/teams/529.png",
+   "awayLogo": "https://raw.githubusercontent.com/luukhopman/football-logos/master/logos/Spain%20-%20LaLiga/Elche%20CF.png",
+   "channels": [
+    "CazéTV"
+   ],
+   "source": "sporty",
+   "status_short": "NS",
+   "broadcast_url": "https://app.sporty.live/fixture/36226?utm_source=ai_json",
    "channels_status": "provavel"
   },
   {
