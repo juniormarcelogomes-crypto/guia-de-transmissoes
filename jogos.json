@@ -134,7 +134,9 @@
    "source": "sporty",
    "status_short": "NS",
    "broadcast_url": "https://app.sporty.live/fixture/38039?utm_source=ai_json",
-   "channels_status": "confirmado"
+   "channels_status": "confirmado",
+   "youtubeLiveUrl": "https://www.youtube.com/watch?v=E2EWwJ0-Eus",
+   "youtubeBroadcaster": "SportyNet"
   },
   {
    "iso_date": "2027-01-02",
